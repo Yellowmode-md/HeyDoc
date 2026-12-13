@@ -75,12 +75,14 @@ const TESTI = {
     copia: "Copia",
     codiceCopiato: "Codice della ricetta copiato",
     lhoPrenotato: "L'ho prenotato",
-    nelCalendario: "Nel calendario",
+    nelCalendario: "Aggiungi al calendario",
+    nelCalendarioVoce: "Aggiungi {titolo} al calendario",
     prossimoControllo: "Prossimo controllo",
     modificaVoce: "Modifica {titolo}",
     promemoriaEntro: "{quando} · entro {data}",
     senzaData: "Senza una data",
     apriFile: "Apri {nome}",
+    etichettaFoto: "Foto",
     togliFile: "Togli {nome}",
 
     // Nei Passati: com'è andata?
@@ -110,8 +112,12 @@ const TESTI = {
     esNomeVisita: "Es. Visita cardiologica, Ecografia…",
     giorno: "Giorno",
     ora: "Ora",
-    luogo: "Ospedale o struttura",
-    esLuogo: "Es. Ospedale San Paolo",
+    luogo: "Dove",
+    esLuogo: "Es. Ospedale San Paolo, via Rossi 1, Milano",
+    aiutoLuogo: "Il nome e, se puoi, l'indirizzo: dalla scheda lo apri nella mappa.",
+    altriDettagli: 'Reparto e medico <span class="facoltativo">(facoltativi)</span>',
+    oreSolo: "ore {ora}",
+    apriMappa: "Apri {luogo} nella mappa",
     reparto: 'Reparto o ambulatorio <span class="facoltativo">(facoltativo)</span>',
     esReparto: "Es. Ambulatorio 3, piano 2",
     medico: 'Medico <span class="facoltativo">(facoltativo)</span>',
@@ -281,11 +287,13 @@ const TESTI = {
     codiceCopiato: "Prescription code copied",
     lhoPrenotato: "I've booked it",
     nelCalendario: "Add to calendar",
+    nelCalendarioVoce: "Add {titolo} to your calendar",
     prossimoControllo: "Next check-up",
     modificaVoce: "Edit {titolo}",
     promemoriaEntro: "{quando} · by {data}",
     senzaData: "No date yet",
     apriFile: "Open {nome}",
+    etichettaFoto: "Photo",
     togliFile: "Remove {nome}",
 
     comeAndata: "How did it go?",
@@ -312,8 +320,12 @@ const TESTI = {
     esNomeVisita: "E.g. Cardiology visit, Ultrasound…",
     giorno: "Day",
     ora: "Time",
-    luogo: "Hospital or clinic",
-    esLuogo: "E.g. St Paul's Hospital",
+    luogo: "Where",
+    esLuogo: "E.g. St Paul's Hospital, 1 Rossi Street, Milan",
+    aiutoLuogo: "The name and, if you can, the address: you can open it in maps from the card.",
+    altriDettagli: 'Department and doctor <span class="facoltativo">(optional)</span>',
+    oreSolo: "at {ora}",
+    apriMappa: "Open {luogo} in maps",
     reparto: 'Department or room <span class="facoltativo">(optional)</span>',
     esReparto: "E.g. Room 3, 2nd floor",
     medico: 'Doctor <span class="facoltativo">(optional)</span>',
@@ -672,7 +684,13 @@ const ICONE = {
   calendario: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>',
   telefono: '<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>',
   x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
-  calendarioVuoto: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'
+  calendarioVuoto: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  // Il calendario con la freccina che esce in basso a destra: "mettilo nel tuo calendario".
+  calendarioEsporta: '<path d="M20.5 12V8a3 3 0 0 0-3-3h-11a3 3 0 0 0-3 3v9.5a3 3 0 0 0 3 3H12"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M15.5 20.5l5-5M16.5 15.5h4v4"/>',
+  // Una foto: la cornice con il sole pieno e due montagne (una grande e una piccola).
+  foto: '<rect x="3" y="4.5" width="18" height="15" rx="3.5"/><circle cx="8.5" cy="9.5" r="2" fill="currentColor" stroke="none"/><path d="M3.5 17.5l5.5-5 4 3.5"/><path d="M11 17.5l4.5-4 5 4.5"/>',
+  // Un PDF: il foglio con l'angolo piegato e qualche riga di testo.
+  pdf: '<path d="M6.5 3h7.5l4.5 4.5V19.5a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z"/><path d="M14 3v4.5h4.5" fill="currentColor" fill-opacity=".25"/><path d="M8 12h8M8 15h8M8 18h5"/>'
 };
 /*
   I TIPI DI VISITA, con la loro icona (disegnata da noi) e il colore del cerchietto.
@@ -729,12 +747,15 @@ function titoloTipo(chiave, lng) {
   return TESTI[lng || lingua].tipi[chiave][1];
 }
 
-/* Il cerchietto colorato con l'icona del tipo (se non c'è un tipo: lo stetoscopio di "Altro"). */
+/*
+  L'icona del tipo: solo il disegno, colorato con il colore del tipo (senza cerchio dietro).
+  Se non c'è un tipo: lo stetoscopio di "Altro".
+*/
 function iconaTipo(tipo) {
   const dati = TIPI[tipo] || TIPI.altro;
-  const cerchio = crea("span", "pp-icona-tonda pp-icona-tonda--" + dati.colore + " icona-tipo");
-  cerchio.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + dati.disegno + "</svg>";
-  return cerchio;
+  const contenitore = crea("span", "icona-tipo icona-tipo--" + dati.colore);
+  contenitore.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + dati.disegno + "</svg>";
+  return contenitore;
 }
 
 /* Crea un'icona. innerHTML qui va bene: i disegni li abbiamo scritti noi, non l'utente. */
@@ -749,6 +770,18 @@ function rigaInfo(nomeIcona, testo) {
   riga.append(icona(nomeIcona), crea("span", null, testo));
   return riga;
 }
+/*
+  L'indirizzo per aprire il luogo nella mappa del telefono.
+  Su iPhone e iPad apre Mappe di Apple, altrove Google Maps (app o sito).
+  Il testo del luogo va alla mappa SOLO quando lo tocchi tu.
+*/
+function indirizzoMappa(luogo) {
+  const testo = encodeURIComponent(luogo);
+  const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);   // gli iPad nuovi si presentano come Mac
+  return apple ? "https://maps.apple.com/?q=" + testo : "https://www.google.com/maps/search/?api=1&query=" + testo;
+}
+
 /* Un pulsante con icona e testo, con l'azione da fare quando lo tocchi. */
 function pulsante(classe, nomeIcona, testo, azione) {
   const b = crea("button", classe);
@@ -792,7 +825,7 @@ function schedaAppuntamento(a, contesto) {
       const n = giorniTra(oggi(), a.entro);
       blocco.classList.add(n < 0 ? "data-blocco--ritardo" : n <= 7 ? "data-blocco--presto" : "data-blocco--prenotare");
       blocco.append(
-        crea("span", "db-piccolo", t("entroBlocco")),
+        crea("span", "db-piccolo db-giorno", t("entroBlocco")),   // "entro": più tenue, come il giorno
         crea("span", "db-numero", String(dataDaTesto(a.entro).getDate())),
         crea("span", "db-piccolo", formatta(a.entro, { month: "short" }))
       );
@@ -805,7 +838,7 @@ function schedaAppuntamento(a, contesto) {
     if (a.data === oggi()) blocco.classList.add("data-blocco--oggi");
     if (contesto === "passati") blocco.classList.add("data-blocco--passato");
     blocco.append(
-      crea("span", "db-piccolo", formatta(a.data, { weekday: "short" })),
+      crea("span", "db-piccolo db-giorno", formatta(a.data, { weekday: "short" })),   // "sab": più tenue
       crea("span", "db-numero", String(dataDaTesto(a.data).getDate())),
       crea("span", "db-piccolo", formatta(a.data, { month: "short" }))
     );
@@ -820,8 +853,12 @@ function schedaAppuntamento(a, contesto) {
     const n = giorniTra(oggi(), a.entro);
     testa.append(crea("span", "pp-badge" + (n < 0 ? " badge-ritardo" : n <= 7 ? " badge-presto" : ""), scadenza(a.entro)));
   } else if (contesto === "agenda") {
+    // Oggi e domani: bollino pieno e bordo colorato sulla scheda, così li riconosci al volo.
     const n = giorniTra(oggi(), a.data);
-    testa.append(crea("span", "pp-badge" + (n <= 1 ? " badge-presto" : ""), quando(a.data)));
+    const classeBollino = n === 0 ? " badge-oggi" : n === 1 ? " badge-presto" : "";
+    if (n === 0) scheda.classList.add("appuntamento--oggi");
+    if (n === 1) scheda.classList.add("appuntamento--domani");
+    testa.append(crea("span", "pp-badge" + classeBollino, quando(a.data)));
   } else if (contesto === "passati") {
     // Un bollino neutro: se è andata bene o no lo dicono i pulsanti Effettuato / Annullato.
     testa.append(crea("span", "pp-badge", quando(a.data)));
@@ -843,6 +880,13 @@ function schedaAppuntamento(a, contesto) {
         ? t("controlloDopo", { data: formatta(visita.data, { day: "numeric", month: "short", year: "numeric" }) })
         : t("controlloPeriodico")));
     }
+  } else if (contesto === "agenda") {
+    // In agenda il giorno lo dice già il blocchetto a sinistra: qui solo l'ORA, grande e in grassetto.
+    if (a.ora) {
+      const riga = rigaInfo("orologio", t("oreSolo", { ora: a.ora }));
+      riga.classList.add("riga-ora");
+      corpo.append(riga);
+    }
   } else {
     corpo.append(rigaInfo("orologio", dataLunga(a.data) + (a.ora ? t("alleOre", { ora: a.ora }) : "")));
     // Nei Passati: se il prossimo controllo è già tra quelli da prenotare, lo ricordiamo qui.
@@ -851,8 +895,21 @@ function schedaAppuntamento(a, contesto) {
       corpo.append(rigaInfo("ripeti", t("controlloInProgramma", { data: dataLunga(controllo.entro) })));
     }
   }
+  // Il luogo: in grassetto e, se c'è, si tocca per aprire la mappa del telefono. Il reparto sta sotto, più piccolo.
   if (a.luogo || a.reparto) {
-    corpo.append(rigaInfo("luogo", [a.luogo, a.reparto].filter(Boolean).join(" · ")));
+    const riga = crea("p", "app-riga riga-luogo");
+    const testi = crea("span", "riga-luogo-testi");
+    if (a.luogo) {
+      const link = crea("a", "link-mappa", a.luogo);
+      link.href = indirizzoMappa(a.luogo);
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.setAttribute("aria-label", t("apriMappa", { luogo: a.luogo }));
+      testi.append(link);
+    }
+    if (a.reparto) testi.append(crea("span", "riga-reparto", a.reparto));
+    riga.append(icona("luogo"), testi);
+    corpo.append(riga);
   }
   if (a.medico) corpo.append(rigaInfo("persona", a.medico));
 
@@ -871,6 +928,8 @@ function schedaAppuntamento(a, contesto) {
   if (a.nre) pezziRicetta.push("NRE " + a.nre);
   if (pezziRicetta.length > 0) {
     const riga = rigaInfo("ricetta", pezziRicetta.join(" · "));
+    // In agenda la ricetta serve meno (serviva per prenotare): riga piccola e grigia.
+    if (contesto !== "prenotare") riga.classList.add("riga-secondaria");
     if (a.nre && navigator.clipboard) {
       riga.append(pulsante("pp-bottone pp-bottone--testo copia", null, t("copia"), function () {
         navigator.clipboard.writeText(a.nre).then(function () {
@@ -882,11 +941,11 @@ function schedaAppuntamento(a, contesto) {
   }
   if (a.note) corpo.append(crea("p", "app-note", a.note));
 
-  // Gli allegati: un pulsantino per ogni foto o PDF.
+  // Gli allegati: una miniatura per ogni foto (o l'iconcina PDF), senza nomi di file.
   if (a.allegati && a.allegati.length > 0) {
-    const elenco = crea("div", "allegati");
+    const elenco = crea("div", "miniature");
     for (const allegato of a.allegati) {
-      elenco.append(chipAllegato(allegato, null));
+      elenco.append(miniaturaAllegato(allegato));
     }
     corpo.append(elenco);
   }
@@ -914,9 +973,13 @@ function schedaAppuntamento(a, contesto) {
       }));
     }
   } else if (contesto === "agenda") {
-    azioni.append(pulsante("pp-bottone pp-bottone--secondario", "calendario", t("nelCalendario"), function () {
+    // Solo icone, una accanto all'altra: "aggiungi al calendario" e poi la matita.
+    const nelCalendario = pulsante("pp-bottone-icona pulsante-calendario", "calendarioEsporta", null, function () {
       scaricaCalendario(a);
-    }));
+    });
+    nelCalendario.setAttribute("aria-label", t("nelCalendarioVoce", { titolo: a.titolo }));
+    nelCalendario.title = t("nelCalendario");   // il suggerimento quando ci passi sopra col mouse
+    azioni.append(nelCalendario);
   } else {
     azioni.append(pulsante("pp-bottone pp-bottone--secondario", "ripeti", t("prossimoControllo"), function () {
       programmaControllo(a);
@@ -1272,9 +1335,12 @@ function apriModulo(a, opzioni) {
     if (a.tipo) scegli("tipo", a.tipo);
     scegli("categoria", categoriaDi(a));
     $("campo-ha-ricetta").checked = haRicetta(a) || Boolean(opzioni.conRicetta);
+    // "Reparto e medico" aperto solo se ce n'è già almeno uno scritto.
+    $("altri-dettagli").open = Boolean(a.reparto || a.medico);
     if (opzioni.conRicetta && !campi.dataRicetta.value) campi.dataRicetta.value = oggi();
   } else {
     campi.dataRicetta.value = oggi();   // se spunti "Hai già la ricetta?", la data parte da oggi
+    $("altri-dettagli").open = false;   // appuntamento nuovo: reparto e medico chiusi
   }
   let stato = opzioni.stato || (a ? a.stato : "prenotato");
   if (opzioni.comePrenotato) stato = "prenotato";
@@ -1386,6 +1452,28 @@ function chipAllegato(allegato, togli) {
     chip.append(x);
   }
   return chip;
+}
+
+/*
+  Un allegato nelle schede: un quadratino con un'icona che dice COSA è
+  (una foto oppure un PDF), senza il nome del file. Tocchi il quadratino e si apre il file.
+  Il nome del file resta solo per i lettori vocali e come suggerimento col mouse.
+*/
+function miniaturaAllegato(allegato) {
+  const b = pulsante("miniatura", null, null, function () { apriAllegato(allegato); });
+  b.setAttribute("aria-label", t("apriFile", { nome: allegato.nome }));
+  b.title = allegato.nome;
+  const eFoto = (allegato.tipo || "").startsWith("image/") || /\.(jpe?g|png|webp|heic|gif)$/i.test(allegato.nome || "");
+  // L'iconcina colorata e accanto la parola: Foto oppure PDF.
+  // Foto = iconcina verde acqua; PDF = iconcina corallo (il PDF di solito è rosso).
+  if (eFoto) {
+    b.classList.add("miniatura--foto");
+    b.append(icona("foto"), crea("span", "miniatura-etichetta", t("etichettaFoto")));
+  } else {
+    b.classList.add("miniatura--pdf");
+    b.append(icona("pdf"), crea("span", "miniatura-etichetta", "PDF"));
+  }
+  return b;
 }
 
 /*

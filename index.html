@@ -342,21 +342,34 @@
         </div>
       </div>
 
+      <!--
+        "Dove": UN solo campo per nome e indirizzo (es. "Ospedale San Paolo, via Rossi 1, Milano").
+        È proprio questo testo che apriamo nella mappa quando lo tocchi nella scheda.
+      -->
       <div class="pp-gruppo-campo">
-        <label class="pp-label" for="campo-luogo" data-testo="luogo">Ospedale o struttura</label>
-        <input id="campo-luogo" class="pp-campo" type="text" list="elenco-luoghi" placeholder="Es. Ospedale San Paolo" data-segnaposto="esLuogo" autocomplete="off">
+        <label class="pp-label" for="campo-luogo" data-testo="luogo">Dove</label>
+        <input id="campo-luogo" class="pp-campo" type="text" list="elenco-luoghi" placeholder="Es. Ospedale San Paolo, via Rossi 1, Milano" data-segnaposto="esLuogo" autocomplete="off" aria-describedby="aiuto-luogo">
+        <p id="aiuto-luogo" class="pp-aiuto" data-testo="aiutoLuogo">Il nome e, se puoi, l'indirizzo: dalla scheda lo apri nella mappa.</p>
       </div>
 
-      <div class="due-colonne">
-        <div class="pp-gruppo-campo">
-          <label class="pp-label" for="campo-reparto" data-html="reparto">Reparto o ambulatorio <span class="facoltativo">(facoltativo)</span></label>
-          <input id="campo-reparto" class="pp-campo" type="text" placeholder="Es. Ambulatorio 3, piano 2" data-segnaposto="esReparto" autocomplete="off">
+      <!--
+        Reparto e medico: servono a volte, quindi stanno "chiusi" per non affollare il modulo.
+        <details> si apre e si chiude da solo toccando la riga (niente JavaScript).
+        Se stai modificando un appuntamento che li ha già, il JavaScript lo apre.
+      -->
+      <details id="altri-dettagli" class="altri-dettagli">
+        <summary class="pp-label" data-html="altriDettagli">Reparto e medico <span class="facoltativo">(facoltativi)</span></summary>
+        <div class="due-colonne">
+          <div class="pp-gruppo-campo">
+            <label class="pp-label" for="campo-reparto" data-html="reparto">Reparto o ambulatorio <span class="facoltativo">(facoltativo)</span></label>
+            <input id="campo-reparto" class="pp-campo" type="text" placeholder="Es. Ambulatorio 3, piano 2" data-segnaposto="esReparto" autocomplete="off">
+          </div>
+          <div class="pp-gruppo-campo">
+            <label class="pp-label" for="campo-medico" data-html="medico">Medico <span class="facoltativo">(facoltativo)</span></label>
+            <input id="campo-medico" class="pp-campo" type="text" list="elenco-medici" placeholder="Es. Dott.ssa Rossi" data-segnaposto="esMedico" autocomplete="off">
+          </div>
         </div>
-        <div class="pp-gruppo-campo">
-          <label class="pp-label" for="campo-medico" data-html="medico">Medico <span class="facoltativo">(facoltativo)</span></label>
-          <input id="campo-medico" class="pp-campo" type="text" list="elenco-medici" placeholder="Es. Dott.ssa Rossi" data-segnaposto="esMedico" autocomplete="off">
-        </div>
-      </div>
+      </details>
 
       <!-- Solo per quelli DA PRENOTARE: priorità della ricetta e data entro cui farlo. -->
       <div class="solo-prenotare">

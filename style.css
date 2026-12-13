@@ -288,10 +288,9 @@
 .promemoria-quando::first-letter {
   text-transform: uppercase;
 }
-/* "Chiedi la ricetta al medico" nel promemoria: una riga in più, in grassetto colorato. */
+/* "Chiedi la ricetta al medico" nel promemoria: una riga in più, colorata. */
 .promemoria-ricetta {
   font-size: 14px;
-  font-weight: 700;
   color: var(--pp-colore-primario);
 }
 /* Nelle schede di Da prenotare: la stessa frase in un riquadrino tenue, ben visibile. */
@@ -301,7 +300,6 @@
   border-radius: var(--pp-raggio-s);
   background: var(--pp-primario-tenue);
   color: var(--pp-testo);
-  font-weight: 700;
 }
 
 /* Le scadenze vicine (entro 7 giorni): bordo giallo, come i bollini "presto" delle schede. */
@@ -309,8 +307,7 @@
   border-color: var(--pp-sole);
   border-width: 2px;
 }
-/* Nelle righe in ritardo o vicine la scritta della scadenza è in grassetto, così non conta solo il colore. */
-.riga-promemoria--presto .promemoria-quando,
+/* Nelle righe in ritardo la scritta "In ritardo di ..." è in grassetto, così non conta solo il colore. */
 .pp-riga--ritardo .promemoria-quando {
   color: var(--pp-testo);
   font-weight: 700;
@@ -320,14 +317,41 @@
 }
 
 /* ---------- 4. L'ICONA DEL TIPO DI VISITA ---------- */
-/* Il cerchietto accanto al titolo nelle schede e nel promemoria: un po' più grande del normale. */
+/*
+  Solo il disegno, colorato (niente cerchio dietro): discreto ma riconoscibile.
+  Sul bianco usiamo tonalità un po' più scure dei colori Playful Pop, così si leggono bene
+  (il giallo puro sul bianco quasi non si vedrebbe); nel tema scuro i colori pieni.
+*/
 .icona-tipo {
-  width: 36px;
-  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  color: var(--pp-testo);
 }
 .icona-tipo svg {
-  width: 20px;
-  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icona-tipo--rosa     { color: #D63E95; }
+.icona-tipo--corallo  { color: #E0553A; }
+.icona-tipo--turchese { color: #1F9C90; }
+.icona-tipo--viola    { color: var(--pp-viola-profondo); }
+.icona-tipo--sole     { color: #C68A00; }
+.icona-tipo--ink      { color: var(--pp-ink); }
+:root[data-tema="scuro"] .icona-tipo--rosa     { color: var(--pp-rosa); }
+:root[data-tema="scuro"] .icona-tipo--corallo  { color: var(--pp-corallo); }
+:root[data-tema="scuro"] .icona-tipo--turchese { color: var(--pp-turchese); }
+:root[data-tema="scuro"] .icona-tipo--viola    { color: var(--pp-viola); }
+:root[data-tema="scuro"] .icona-tipo--sole     { color: var(--pp-sole); }
+:root[data-tema="scuro"] .icona-tipo--ink      { color: var(--pp-crema); }
+.icona-tipo svg {
+  width: 24px;
+  height: 24px;
 }
 
 /* ---------- 5. LA SCHEDA DI UN APPUNTAMENTO ---------- */
@@ -377,6 +401,20 @@
   font-size: 26px;
   font-weight: 800;
 }
+/*
+  Il giorno della settimana ("sab") o "entro": in un colore più tenue,
+  così risaltano il numero e il mese, che sono le cose importanti.
+*/
+.db-giorno {
+  color: var(--pp-testo-tenue);
+}
+/* Sui blocchetti pieni (oggi, in scadenza, in ritardo) teniamo il loro colore, solo più leggero. */
+.data-blocco--oggi .db-giorno,
+.data-blocco--presto .db-giorno,
+.data-blocco--ritardo .db-giorno {
+  color: inherit;
+  opacity: 0.7;
+}
 /* Oggi: blocco pieno di viola. */
 .data-blocco--oggi {
   background: var(--pp-colore-primario);
@@ -402,6 +440,15 @@
 .data-blocco--icona {
   padding: var(--pp-spazio-4) 0;
 }
+/* In agenda: il pulsantino tondo "aggiungi al calendario", accanto alla matita. */
+.pulsante-calendario {
+  color: var(--pp-colore-primario);
+}
+.pulsante-calendario .icona svg {
+  width: 22px;
+  height: 22px;
+}
+
 .data-blocco .icona svg {
   width: 26px;
   height: 26px;
@@ -419,8 +466,8 @@
   margin-bottom: var(--pp-spazio-2);
 }
 .app-testa .icona-tipo {
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
 }
 .app-titolo {
   margin: 0;
@@ -437,6 +484,93 @@
 }
 .app-riga .icona {
   margin-top: 2px;
+}
+
+/* Il luogo: il nome si tocca per aprire la mappa, il reparto sta sotto più piccolo. */
+.riga-luogo-testi {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.link-mappa {
+  color: inherit;            /* stesso colore delle altre righe */
+  text-decoration: underline;
+  text-decoration-color: var(--pp-bordo);   /* sottolineatura discreta: fa capire che si tocca */
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.link-mappa:hover {
+  text-decoration-color: var(--pp-colore-primario);
+}
+.link-mappa:focus-visible {
+  outline: 3px solid var(--pp-accento);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.riga-reparto {
+  font-size: 14px;
+}
+
+/* I dati della ricetta in agenda e nei passati: piccoli e grigi, servivano per prenotare. */
+.riga-secondaria {
+  font-size: 13px;
+  align-items: center;
+}
+.riga-secondaria .icona {
+  margin-top: 0;
+}
+.riga-secondaria .icona svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Oggi e domani: bordo colorato sulla scheda. Oggi viola (con il bollino pieno), domani giallo. */
+.appuntamento--oggi {
+  border: 2px solid var(--pp-colore-primario);
+}
+.appuntamento--domani {
+  border: 2px solid var(--pp-sole);
+}
+.badge-oggi {
+  background: var(--pp-colore-primario);
+  color: var(--pp-su-primario);
+}
+
+/* Nel modulo: "Reparto e medico" chiuso in una riga che si apre toccandola. */
+.altri-dettagli {
+  margin-bottom: var(--pp-spazio-4);
+}
+.altri-dettagli summary {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-spazio-2);
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;          /* togliamo il triangolino standard... */
+}
+.altri-dettagli summary::-webkit-details-marker {
+  display: none;
+}
+/* ...e mettiamo un "+" tondo che diventa "−" quando è aperto. */
+.altri-dettagli summary::before {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--pp-primario-tenue);
+  color: var(--pp-colore-primario);
+  font-weight: 800;
+  line-height: 1;
+}
+.altri-dettagli[open] summary::before {
+  content: "−";
+}
+.altri-dettagli summary:focus-visible {
+  outline: 3px solid var(--pp-accento);
+  outline-offset: 2px;
+  border-radius: var(--pp-raggio-s);
 }
 .app-note {
   margin: var(--pp-spazio-2) 0 0;
@@ -491,6 +625,10 @@
 }
 .app-azioni .pp-bottone-icona {
   margin-left: auto;
+}
+/* Due icone di fila (es. calendario + matita): solo la prima va a destra, la seconda le sta accanto. */
+.app-azioni .pp-bottone-icona + .pp-bottone-icona {
+  margin-left: 0;
 }
 
 /*
@@ -558,7 +696,6 @@
   padding: var(--pp-spazio-3) var(--pp-spazio-4);
   border-radius: var(--pp-raggio-m);
   background: var(--pp-primario-tenue);
-  font-weight: 650;
 }
 .anteprima-controllo:empty {
   display: none;
@@ -618,6 +755,50 @@
 .allegato-togli {
   width: 32px;
   height: 32px;
+}
+
+/* Gli allegati nelle schede: quadratini con l'icona della foto o del PDF. */
+.miniature {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pp-spazio-2);
+  margin: var(--pp-spazio-2) 0;
+}
+/*
+  Ogni allegato è una pillolina discreta: fondo tenue, iconcina colorata e la parola accanto
+  ("Foto"/"Photo" o "PDF"). Piccola e sobria come le altre righe della scheda.
+  Il colore dice il tipo: verde acqua per le foto, corallo per i PDF.
+*/
+.miniatura {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;            /* abbastanza grande da toccare col dito */
+  padding: 0 10px 0 8px;
+  border: 1px solid var(--pp-bordo);
+  border-radius: var(--pp-raggio-pillola);
+  background: var(--pp-superficie);
+  color: var(--pp-testo);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color var(--pp-veloce), background var(--pp-veloce);
+}
+.miniatura--foto .icona { color: #2A9D92; }       /* verde acqua più scuro: si legge sul bianco */
+.miniatura--pdf .icona  { color: #E2553A; }       /* corallo più scuro, idem */
+:root[data-tema="scuro"] .miniatura--foto .icona { color: var(--pp-turchese); }
+:root[data-tema="scuro"] .miniatura--pdf .icona  { color: var(--pp-corallo); }
+.miniatura:hover {
+  border-color: var(--pp-colore-primario);
+  background: var(--pp-primario-tenue);
+}
+.miniatura:focus-visible {
+  outline: 3px solid var(--pp-accento);
+  outline-offset: 2px;
+}
+.miniatura .icona svg {
+  width: 17px;
+  height: 17px;
 }
 
 /* ---------- 7. LA FINESTRA DEL MODULO ---------- */
