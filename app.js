@@ -69,7 +69,8 @@ const TESTI = {
     entroBlocco: "entro",
     daFareEntro: "Da fare entro {data}",
     alleOre: " · ore {ora}",
-    prioritaRiga: "Priorità {codice} ({nome})",
+    prioritaRiga: "Priorità {codice} ({nome}, {tempo})",
+    giorniN: "{n} giorni",
     ricettaDel: "ricetta del {data}",
     copia: "Copia",
     codiceCopiato: "Codice della ricetta copiato",
@@ -81,6 +82,16 @@ const TESTI = {
     senzaData: "Senza una data",
     apriFile: "Apri {nome}",
     togliFile: "Togli {nome}",
+
+    // Nei Passati: com'è andata?
+    comeAndata: "Com'è andata?",
+    effettuato: "Effettuato",
+    annullato: "Annullato",
+    rimettiDaPrenotare: "Rimetti da prenotare",
+    domandaAnnullato: "«{titolo}» è stato annullato. Vuoi spostarlo tra quelli da prenotare, per prenotarlo di nuovo?",
+    siSposta: "Sì, spostalo",
+    noLascia: "No, lascialo qui",
+    spostatoPrenotare: "«{titolo}» spostato in Da prenotare",
 
     // Le priorità della ricetta
     prioritaU: "urgente",
@@ -110,10 +121,20 @@ const TESTI = {
     ore72: "72 ore",
     giorni10: "10 giorni",
     giorni30: "30 giorni",
+    giorni60: "60 giorni",
+    giorni3060: "30 / 60 giorni",
     giorni120: "120 giorni",
+    haiRicetta: "Hai già la ricetta?",
+    aiutoSenzaRicetta: "Se non ce l'hai, nel promemoria ti ricordo di chiederla al medico.",
+    aiutoEntroLibero: "Facoltativo: scrivi entro quando dovresti farlo, per esempio per un controllo periodico.",
+    chiediRicetta: "Chiedi la ricetta al medico",
+    hoLaRicetta: "Ho la ricetta",
+    categoriaDomanda: "È una visita o un esame?",
+    categoriaVisita: "Visita",
+    categoriaEsame: "Esame strumentale",
     dataRicetta: "Data della ricetta",
     entroIl: "Da fare entro il",
-    aiutoEntro: "Se scegli la priorità, la data si calcola da sola (per gli esami con priorità D i giorni sono 60). Per un controllo periodico scrivi tu quando dovresti farlo.",
+    aiutoEntro: "Se scegli la priorità, la data si calcola da sola contando dalla data della ricetta: U 72 ore, B 10 giorni, D 30 giorni per le visite e 60 per gli esami strumentali, P 120 giorni. Puoi sempre cambiarla: verifica i tempi con il CUP. Per un controllo periodico scrivi tu quando dovresti farlo.",
     nre: 'Codice della ricetta (NRE) <span class="facoltativo">(facoltativo)</span>',
     ricettaDocumenti: "Ricetta e documenti",
     caricaFoto: "Carica foto o PDF",
@@ -136,7 +157,22 @@ const TESTI = {
     documentoPdf: "Documento PDF: tocca «Apri» per leggerlo",
     apri: "Apri",
     scarica: "Scarica",
-    domandaControllo: "Quando dovresti rifare «{titolo}»? La aggiungo a quelle da prenotare.",
+    domandaControllo: "Quando dovresti rifare «{titolo}»? Gli intervalli contano dalla visita di {data}. La aggiungo a quelle da prenotare.",
+    quandoControllo: "Quando?",
+    altroIntervallo: "Altro intervallo",
+    dataPrecisa: "Data precisa",
+    traQuanti: "Tra quanti",
+    unita: "Settimane, mesi o anni",
+    settimane: "settimane",
+    mesi: "mesi",
+    anni: "anni",
+    anteprimaControllo: "Da fare entro {data} ({quando})",
+    erroreControlloVuoto: "Scegli quando fare il controllo.",
+    erroreControlloPrima: "Il controllo deve essere dopo la visita di {data}.",
+    aggiungiControllo: "Aggiungi a Da prenotare",
+    controlloDopo: "Controllo dopo la visita del {data}",
+    controlloPeriodico: "Controllo periodico",
+    controlloInProgramma: "Prossimo controllo da prenotare entro {data}",
     tra1Mese: "Tra 1 mese",
     tra3Mesi: "Tra 3 mesi",
     tra6Mesi: "Tra 6 mesi",
@@ -231,7 +267,8 @@ const TESTI = {
     entroBlocco: "by",
     daFareEntro: "To do by {data}",
     alleOre: " · at {ora}",
-    prioritaRiga: "Priority {codice} ({nome})",
+    prioritaRiga: "Priority {codice} ({nome}, {tempo})",
+    giorniN: "{n} days",
     ricettaDel: "prescription of {data}",
     copia: "Copy",
     codiceCopiato: "Prescription code copied",
@@ -243,6 +280,15 @@ const TESTI = {
     senzaData: "No date yet",
     apriFile: "Open {nome}",
     togliFile: "Remove {nome}",
+
+    comeAndata: "How did it go?",
+    effettuato: "Done",
+    annullato: "Cancelled",
+    rimettiDaPrenotare: "Back to To book",
+    domandaAnnullato: "“{titolo}” was cancelled. Move it to the ones to book, so you can book it again?",
+    siSposta: "Yes, move it",
+    noLascia: "No, leave it here",
+    spostatoPrenotare: "“{titolo}” moved to To book",
 
     prioritaU: "urgent",
     prioritaB: "short",
@@ -270,10 +316,20 @@ const TESTI = {
     ore72: "72 hours",
     giorni10: "10 days",
     giorni30: "30 days",
+    giorni60: "60 days",
+    giorni3060: "30 / 60 days",
     giorni120: "120 days",
+    haiRicetta: "Do you already have the prescription?",
+    aiutoSenzaRicetta: "If you don't, the reminder will tell you to ask your doctor for it.",
+    aiutoEntroLibero: "Optional: write when you should have it by, for example for a routine check-up.",
+    chiediRicetta: "Ask your doctor for the prescription",
+    hoLaRicetta: "I have the prescription",
+    categoriaDomanda: "Is it a visit or a test?",
+    categoriaVisita: "Visit",
+    categoriaEsame: "Diagnostic test",
     dataRicetta: "Prescription date",
     entroIl: "To do by",
-    aiutoEntro: "If you pick the priority, the date works itself out (for tests with priority D it's 60 days). For a routine check-up, write when you should have it.",
+    aiutoEntro: "If you pick the priority, the date works itself out, counting from the prescription date: U 72 hours, B 10 days, D 30 days for visits and 60 for diagnostic tests, P 120 days. You can always change it: check the times with your booking centre. For a routine check-up, write when you should have it.",
     nre: 'Prescription code (NRE) <span class="facoltativo">(optional)</span>',
     ricettaDocumenti: "Prescription and documents",
     caricaFoto: "Add photo or PDF",
@@ -295,7 +351,22 @@ const TESTI = {
     documentoPdf: "PDF document: tap “Open” to read it",
     apri: "Open",
     scarica: "Download",
-    domandaControllo: "When should you have “{titolo}” again? I'll add it to the ones to book.",
+    domandaControllo: "When should you have “{titolo}” again? Intervals count from the visit on {data}. I'll add it to the ones to book.",
+    quandoControllo: "When?",
+    altroIntervallo: "Other interval",
+    dataPrecisa: "Exact date",
+    traQuanti: "In how many",
+    unita: "Weeks, months or years",
+    settimane: "weeks",
+    mesi: "months",
+    anni: "years",
+    anteprimaControllo: "To do by {data} ({quando})",
+    erroreControlloVuoto: "Choose when to have the check-up.",
+    erroreControlloPrima: "The check-up must be after the visit on {data}.",
+    aggiungiControllo: "Add to To book",
+    controlloDopo: "Check-up after the visit of {data}",
+    controlloPeriodico: "Routine check-up",
+    controlloInProgramma: "Next check-up to book by {data}",
     tra1Mese: "In 1 month",
     tra3Mesi: "In 3 months",
     tra6Mesi: "In 6 months",
@@ -382,6 +453,9 @@ function t(chiave, valori) {
      dataRicetta: "2026-12-01", priorita: "D", entro: "2026-12-31",   ← per quelli da prenotare
      nre: "1200A...",            ← il codice della ricetta elettronica
      note: "A digiuno",
+     esito: "effettuato",        ← solo per i passati: "effettuato", "annullato" o niente (non ancora segnato)
+     categoria: "visita",        ← "visita" o "esame" (per la priorità D: 30 o 60 giorni)
+     controlloDi: "lq3k...",     ← solo per i controlli: l'id della visita da cui sono nati
      allegati: [ { id: "...", nome: "ricetta.jpg", tipo: "image/jpeg" } ]  ← i file veri stanno in IndexedDB
    }
 */
@@ -412,13 +486,29 @@ function trovaAppuntamento(id) {
   return appuntamenti.find(function (a) { return a.id === id; });
 }
 
-/* Le priorità scritte sulle ricette, con i giorni entro cui va fatta la visita (i nomi stanno in TESTI). */
+/*
+  Le priorità scritte sulle ricette, con i giorni entro cui va fatta la prestazione (i nomi stanno in TESTI).
+  La D ha due valori: 30 giorni per le visite, 60 per gli esami strumentali.
+  ATTENZIONE: sono i tempi che usavamo già nell'app (pastiglie e testo di aiuto): vanno confermati
+  con le regole della tua Regione / del CUP. Se cambiano, basta correggere i numeri qui.
+*/
 const PRIORITA = {
-  U: { giorni: 3 },
+  U: { giorni: 3 },                  // 72 ore
   B: { giorni: 10 },
-  D: { giorni: 30 },
+  D: { giorni: 30, giorniEsame: 60 },
   P: { giorni: 120 }
 };
+/* Quanti giorni ha una priorità; per la D dipende se è una visita o un esame. */
+function giorniPriorita(codice, categoria) {
+  const p = PRIORITA[codice];
+  if (!p) return null;
+  return categoria === "esame" && p.giorniEsame ? p.giorniEsame : p.giorni;
+}
+/* Visita o esame? Se non l'hai scelto tu, lo deduciamo dal tipo (es. Colonscopia = esame). */
+function categoriaDi(a) {
+  if (a.categoria) return a.categoria;
+  return TIPI[a.tipo] && TIPI[a.tipo].esame ? "esame" : "visita";
+}
 
 
 /* ============================================================
@@ -581,9 +671,9 @@ const TIPI = {
     disegno: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M7 12.5h2.5l1.5-2.5 2 4 1.5-1.5H17"/>' },
   dermatologo:  { colore: "corallo",
     disegno: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><circle cx="10.5" cy="10.5" r="1.8"/>' },
-  colonscopia:  { colore: "turchese",
+  colonscopia:  { colore: "turchese", esame: true,    // esame: true = "esame strumentale" (conta per la priorità D)
     disegno: '<path d="M6 4.5h11a2.6 2.6 0 0 1 0 5.2H8a2.6 2.6 0 0 0 0 5.2h9a2.6 2.6 0 0 1 0 5.2H6"/>' },
-  gastroscopia: { colore: "turchese",
+  gastroscopia: { colore: "turchese", esame: true,
     disegno: '<path d="M9.5 3v5.5c0 1.5 1 2.5 2.5 2.5h1.5a5 5 0 0 1 0 10H10a4.5 4.5 0 0 1-4.5-4.5V15"/>' },
   oculista:     { colore: "viola",
     disegno: '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>' },
@@ -595,7 +685,7 @@ const TIPI = {
     disegno: '<path d="M7 9.5h10a2.5 2.5 0 1 1 2.5 2.5 2.5 2.5 0 1 1-2.5 2.5H7A2.5 2.5 0 1 1 4.5 12 2.5 2.5 0 1 1 7 9.5z"/>' },
   analisi:      { colore: "corallo",
     disegno: '<path d="M12 3.5C9 8 6.5 11 6.5 14.5a5.5 5.5 0 0 0 11 0C17.5 11 15 8 12 3.5z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>' },
-  ecografia:    { colore: "viola",
+  ecografia:    { colore: "viola", esame: true,
     disegno: '<rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8 20h8M12 16.5V20M8.5 13a3.5 3.5 0 0 1 7 0M10.5 13a1.5 1.5 0 0 1 3 0"/>' },
   altro:        { colore: "ink",
     disegno: '<path d="M6 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M10 12.5v2a4.5 4.5 0 0 0 9 0v-2"/><circle cx="19" cy="10.5" r="2"/>' }
@@ -703,14 +793,33 @@ function schedaAppuntamento(a, contesto) {
     const n = giorniTra(oggi(), a.data);
     testa.append(crea("span", "pp-badge" + (n <= 1 ? " badge-presto" : ""), quando(a.data)));
   } else if (contesto === "passati") {
-    testa.append(crea("span", "pp-badge pp-badge--successo", quando(a.data)));
+    // Un bollino neutro: se è andata bene o no lo dicono i pulsanti Effettuato / Annullato.
+    testa.append(crea("span", "pp-badge", quando(a.data)));
   }
   corpo.append(testa);
 
   if (contesto === "prenotare") {
+    // Senza ricetta: prima di tutto va chiesta al medico (riga evidenziata, ben visibile).
+    if (!haRicetta(a)) {
+      const avviso = rigaInfo("persona", t("chiediRicetta"));
+      avviso.classList.add("riga-chiedi-ricetta");
+      corpo.append(avviso);
+    }
     if (a.entro) corpo.append(rigaInfo("calendarioVuoto", t("daFareEntro", { data: dataLunga(a.entro) })));
+    // È un controllo nato da una visita fatta? Lo diciamo (se quella visita c'è ancora).
+    if (a.controlloDi) {
+      const visita = trovaAppuntamento(a.controlloDi);
+      corpo.append(rigaInfo("ripeti", visita && visita.data
+        ? t("controlloDopo", { data: formatta(visita.data, { day: "numeric", month: "short", year: "numeric" }) })
+        : t("controlloPeriodico")));
+    }
   } else {
     corpo.append(rigaInfo("orologio", dataLunga(a.data) + (a.ora ? t("alleOre", { ora: a.ora }) : "")));
+    // Nei Passati: se il prossimo controllo è già tra quelli da prenotare, lo ricordiamo qui.
+    const controllo = contesto === "passati" ? controlloDi(a) : null;
+    if (controllo && controllo.entro) {
+      corpo.append(rigaInfo("ripeti", t("controlloInProgramma", { data: dataLunga(controllo.entro) })));
+    }
   }
   if (a.luogo || a.reparto) {
     corpo.append(rigaInfo("luogo", [a.luogo, a.reparto].filter(Boolean).join(" · ")));
@@ -719,7 +828,15 @@ function schedaAppuntamento(a, contesto) {
 
   // La ricetta: priorità, data e codice NRE (con il pulsantino "Copia", utile quando chiami il CUP).
   const pezziRicetta = [];
-  if (a.priorita && PRIORITA[a.priorita]) pezziRicetta.push(t("prioritaRiga", { codice: a.priorita, nome: t("priorita" + a.priorita) }));
+  if (a.priorita && PRIORITA[a.priorita]) {
+    // Es. "Priorità D (differibile, 60 giorni)": gli stessi giorni usati per calcolare la scadenza.
+    const giorni = giorniPriorita(a.priorita, categoriaDi(a));
+    pezziRicetta.push(t("prioritaRiga", {
+      codice: a.priorita,
+      nome: t("priorita" + a.priorita),
+      tempo: giorni === 3 ? t("ore72") : t("giorniN", { n: giorni })
+    }));
+  }
   if (a.dataRicetta && contesto === "prenotare") pezziRicetta.push(t("ricettaDel", { data: formatta(a.dataRicetta, { day: "numeric", month: "short" }) }));
   if (a.nre) pezziRicetta.push("NRE " + a.nre);
   if (pezziRicetta.length > 0) {
@@ -744,12 +861,28 @@ function schedaAppuntamento(a, contesto) {
     corpo.append(elenco);
   }
 
+  if (contesto === "passati" && a.esito === "annullato") scheda.classList.add("appuntamento--annullato");
+
   // --- I pulsanti in fondo ---
   const azioni = crea("div", "app-azioni");
-  if (contesto === "prenotare") {
+  if (contesto === "passati" && a.esito !== "effettuato") {
+    // Non ancora segnato: nessun pulsante grande (prima scegli com'è andata).
+    // Annullato: puoi rimetterlo tra quelli da prenotare anche in un secondo momento.
+    if (a.esito === "annullato") {
+      azioni.append(pulsante("pp-bottone pp-bottone--secondario", "telefono", t("rimettiDaPrenotare"), function () {
+        spostaDaPrenotare(a);
+      }));
+    }
+  } else if (contesto === "prenotare") {
     azioni.append(pulsante("pp-bottone", "spunta", t("lhoPrenotato"), function () {
       apriModulo(a, { comePrenotato: true });
     }));
+    // Senza ricetta: "Ho la ricetta" apre il modulo con la casella già spuntata, per inserirne i dati.
+    if (!haRicetta(a)) {
+      azioni.append(pulsante("pp-bottone pp-bottone--secondario", "ricetta", t("hoLaRicetta"), function () {
+        apriModulo(a, { conRicetta: true });
+      }));
+    }
   } else if (contesto === "agenda") {
     azioni.append(pulsante("pp-bottone pp-bottone--secondario", "calendario", t("nelCalendario"), function () {
       scaricaCalendario(a);
@@ -762,10 +895,73 @@ function schedaAppuntamento(a, contesto) {
   const modifica = pulsante("pp-bottone-icona", "matita", null, function () { apriModulo(a); });
   modifica.setAttribute("aria-label", t("modificaVoce", { titolo: a.titolo }));
   azioni.append(modifica);
-  corpo.append(azioni);
 
-  scheda.append(corpo);
+  if (contesto === "passati") {
+    // Nei Passati il fondo della scheda prende tutta la larghezza (anche sotto la data):
+    // "Com'è andata?" con Effettuato / Annullato affiancati, e poi i pulsanti.
+    const piede = crea("div", "piede-passati");
+    // La domanda sta da sola sopra (aria-hidden: i lettori vocali la sentono già dal gruppo dei pulsanti).
+    const domanda = crea("span", "esito-domanda", t("comeAndata"));
+    domanda.setAttribute("aria-hidden", "true");
+    piede.append(domanda, sceltaEsito(a), azioni);
+    scheda.append(corpo, piede);
+  } else {
+    corpo.append(azioni);
+    scheda.append(corpo);
+  }
   return scheda;
+}
+
+/*
+  I due pulsanti "Effettuato" e "Annullato" nelle schede dei Passati.
+  a.esito vale "effettuato", "annullato" oppure niente (non ancora segnato: nessuno dei due è acceso).
+  aria-pressed dice (anche ai lettori vocali) quale è scelto. Si può sempre cambiare idea.
+*/
+function sceltaEsito(a) {
+  const riga = crea("div", "scelta-esito");
+  riga.setAttribute("role", "group");
+  riga.setAttribute("aria-label", t("comeAndata"));
+  const opzioni = [
+    { valore: "effettuato", icona: "spunta", testo: t("effettuato") },
+    { valore: "annullato", icona: "x", testo: t("annullato") }
+  ];
+  for (const opzione of opzioni) {
+    const b = pulsante("pulsante-esito pulsante-esito--" + opzione.valore, opzione.icona, opzione.testo, function () {
+      segnaEsito(a, opzione.valore);
+    });
+    b.setAttribute("aria-pressed", a.esito === opzione.valore ? "true" : "false");
+    riga.append(b);
+  }
+  return riga;
+}
+
+/* Hai toccato Effettuato o Annullato. Se è annullato, chiediamo se va prenotato di nuovo. */
+async function segnaEsito(a, esito) {
+  if (a.esito === esito) return;  // era già così: niente da fare
+  a.esito = esito;
+  salvaAppuntamenti();
+  disegnaTutto();
+  if (esito === "annullato") {
+    const sposta = await chiedi(t("domandaAnnullato", { titolo: a.titolo }), [
+      { testo: t("siSposta"), valore: true },
+      { testo: t("noLascia"), valore: false, classe: "pp-bottone--secondario" }
+    ]);
+    if (sposta) spostaDaPrenotare(a);
+  }
+}
+
+/*
+  Rimette una visita tra quelle "da prenotare": togliamo giorno, ora e stato,
+  ma teniamo tutto il resto (ricetta, NRE, ospedale, allegati...), così non devi riscriverlo.
+*/
+function spostaDaPrenotare(a) {
+  a.stato = "da-prenotare";
+  a.data = "";
+  a.ora = "";
+  delete a.esito;
+  salvaAppuntamenti();
+  disegnaTutto();
+  PlayfulPop.avviso(t("spostatoPrenotare", { titolo: a.titolo }));
 }
 
 /* PAGINA 1: l'agenda, con la fascia del prossimo appuntamento e i mesi. */
@@ -798,14 +994,19 @@ function disegnaPromemoria() {
   const lista = $("lista-promemoria");
   lista.replaceChildren();
   for (const a of elenco) {
-    const inRitardo = a.entro && giorniTra(oggi(), a.entro) < 0;
-    const riga = crea("button", "pp-riga riga-promemoria" + (inRitardo ? " pp-riga--ritardo" : ""));
+    // In ritardo = riga corallo; scade entro 7 giorni = riga gialla; le altre normali.
+    const n = a.entro ? giorniTra(oggi(), a.entro) : null;
+    const inRitardo = n !== null && n < 0;
+    const presto = n !== null && n >= 0 && n <= 7;
+    const riga = crea("button", "pp-riga riga-promemoria" + (inRitardo ? " pp-riga--ritardo" : presto ? " riga-promemoria--presto" : ""));
     riga.type = "button";
     const testi = crea("span", "promemoria-testi");
     testi.append(
       crea("strong", "promemoria-titolo", a.titolo),
       crea("span", "promemoria-quando", a.entro ? t("promemoriaEntro", { quando: scadenza(a.entro), data: dataLunga(a.entro) }) : t("senzaData"))
     );
+    // Senza ricetta il promemoria lo dice: prima va chiesta al medico.
+    if (!haRicetta(a)) testi.append(crea("span", "promemoria-ricetta", t("chiediRicetta")));
     const freccina = crea("span", "icona freccina");
     freccina.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
     riga.append(iconaTipo(a.tipo), testi, freccina);
@@ -987,6 +1188,23 @@ function aggiornaGruppi() {
   const prenotato = sceltaDi("stato") === "prenotato";
   for (const el of modulo.querySelectorAll(".solo-prenotato")) el.hidden = !prenotato;
   for (const el of modulo.querySelectorAll(".solo-prenotare")) el.hidden = prenotato;
+  // "Visita o esame?" serve solo con la priorità D (30 o 60 giorni).
+  $("gruppo-categoria").hidden = sceltaDi("priorita") !== "D";
+  // Da prenotare SENZA ricetta: niente priorità, data della ricetta e NRE (non ci sono ancora).
+  const haRicetta = $("campo-ha-ricetta").checked;
+  $("campi-ricetta").hidden = !haRicetta;
+  $("gruppo-nre").hidden = !prenotato && !haRicetta;
+  $("aiuto-entro").hidden = !haRicetta;
+  $("aiuto-entro-libero").hidden = haRicetta;
+}
+
+/*
+  Questa visita ha la ricetta? Se l'hai detto tu (a.ricetta), vale quello.
+  Per i dati vecchi (prima della casella) lo deduciamo: c'è una priorità, una data, un NRE o un allegato?
+*/
+function haRicetta(a) {
+  if (typeof a.ricetta === "boolean") return a.ricetta;
+  return Boolean(a.priorita || a.dataRicetta || a.nre || (a.allegati && a.allegati.length));
 }
 
 /* Riempie i suggerimenti (datalist) con titoli, ospedali e medici già usati. */
@@ -1022,8 +1240,11 @@ function apriModulo(a, opzioni) {
     }
     scegli("priorita", a.priorita || "");
     if (a.tipo) scegli("tipo", a.tipo);
+    scegli("categoria", categoriaDi(a));
+    $("campo-ha-ricetta").checked = haRicetta(a) || Boolean(opzioni.conRicetta);
+    if (opzioni.conRicetta && !campi.dataRicetta.value) campi.dataRicetta.value = oggi();
   } else {
-    campi.dataRicetta.value = oggi();
+    campi.dataRicetta.value = oggi();   // se spunti "Hai già la ricetta?", la data parte da oggi
   }
   let stato = opzioni.stato || (a ? a.stato : "prenotato");
   if (opzioni.comePrenotato) stato = "prenotato";
@@ -1080,6 +1301,9 @@ function tipoScelto() {
     campi.titolo.value = titoloTipo(sceltaDi("tipo"));
     nascondiErrore();
   }
+  // Visita o esame lo deduciamo dal tipo (puoi sempre cambiarlo), e ricalcoliamo la scadenza.
+  scegli("categoria", TIPI[sceltaDi("tipo")].esame ? "esame" : "visita");
+  calcolaEntro();
 }
 
 /* Gli errori: un messaggio sotto il modulo e il campo sbagliato segnato in rosso. */
@@ -1099,9 +1323,10 @@ function nascondiErrore() {
 
 /* Quando scegli la priorità (o cambi la data della ricetta), calcoliamo "da fare entro". */
 function calcolaEntro() {
-  const priorita = sceltaDi("priorita");
-  if (PRIORITA[priorita]) {
-    campi.entro.value = spostaGiorni(campi.dataRicetta.value || oggi(), PRIORITA[priorita].giorni);
+  if (!$("campo-ha-ricetta").checked) return;   // senza ricetta non c'è priorità: la data la scrivi tu
+  const giorni = giorniPriorita(sceltaDi("priorita"), sceltaDi("categoria"));
+  if (giorni) {
+    campi.entro.value = spostaGiorni(campi.dataRicetta.value || oggi(), giorni);
   }
 }
 
@@ -1234,7 +1459,18 @@ async function salvaModulo(evento) {
   a.stato = stato;
   a.priorita = sceltaDi("priorita");
   a.tipo = sceltaDi("tipo");
+  a.categoria = sceltaDi("categoria");   // "visita" o "esame" (conta per i giorni della priorità D)
+  // La ricetta: un prenotato si considera con ricetta; per quelli da prenotare decide la casella.
+  a.ricetta = stato === "prenotato" || $("campo-ha-ricetta").checked;
+  if (!a.ricetta) {
+    // Senza ricetta questi campi erano nascosti: non teniamo valori vecchi che non si vedono.
+    a.priorita = "";
+    a.dataRicetta = "";
+    a.nre = "";
+  }
   a.allegati = allegatiModulo.map(function (x) { return { id: x.id, nome: x.nome, tipo: x.tipo }; });
+  // Effettuato / Annullato vale solo per le visite passate: se ora è da prenotare o nel futuro, lo togliamo.
+  if (a.stato !== "prenotato" || a.data >= oggi()) delete a.esito;
   salvaAppuntamenti();
 
   finestraModulo.close();
@@ -1335,16 +1571,73 @@ function chiedi(testo, scelte) {
   });
 }
 
-/* "Prossimo controllo": crea una visita da prenotare uguale, con la scadenza tra qualche mese. */
-async function programmaControllo(a) {
-  const mesi = await chiedi(t("domandaControllo", { titolo: a.titolo }), [
-    { testo: t("tra1Mese"), valore: 1, classe: "pp-bottone--secondario" },
-    { testo: t("tra3Mesi"), valore: 3, classe: "pp-bottone--secondario" },
-    { testo: t("tra6Mesi"), valore: 6, classe: "pp-bottone--secondario" },
-    { testo: t("tra1Anno"), valore: 12, classe: "pp-bottone--secondario" },
-    { testo: t("annulla"), valore: null, classe: "pp-bottone--testo" }
-  ]);
-  if (!mesi) return;
+/*
+  ---------- "Prossimo controllo" ----------
+  Parte da una visita effettuata. Scegli quando rifarla (intervallo veloce, intervallo tuo o data precisa):
+  la aggiungiamo a "Da prenotare" con quella data come scadenza ("da fare entro").
+  NON creiamo un appuntamento prenotato: il giorno vero lo saprai solo quando prenoti.
+*/
+let visitaDelControllo = null;   // la visita da cui parte il controllo
+
+function programmaControllo(a) {
+  visitaDelControllo = a;
+  const modulo = $("modulo-controllo");
+  modulo.reset();
+  $("errore-controllo").hidden = true;
+  $("testo-controllo").textContent = t("domandaControllo", { titolo: a.titolo, data: dataLunga(a.data) });
+  // La data precisa parte già da "tra 6 mesi", così devi solo aggiustarla.
+  $("campo-data-controllo").value = spostaMesi(a.data, 6);
+  $("campo-data-controllo").min = spostaGiorni(a.data, 1);
+  aggiornaControllo();
+  $("finestra-controllo").showModal();
+}
+
+/*
+  Calcola la data del controllo da quello che hai scelto.
+  Gli intervalli contano dal giorno della visita (non da oggi). Restituisce "" se manca qualcosa.
+*/
+function dataDelControllo() {
+  const a = visitaDelControllo;
+  const scelta = $("modulo-controllo").querySelector('input[name="quando"]:checked').value;
+  if (scelta === "data") return $("campo-data-controllo").value;
+  if (scelta === "altro") {
+    const n = Math.round(Number($("campo-quanti").value));
+    if (!n || n < 1 || n > 99) return "";
+    const unita = $("campo-unita").value;
+    if (unita === "settimane") return spostaGiorni(a.data, n * 7);
+    if (unita === "anni") return spostaMesi(a.data, n * 12);
+    return spostaMesi(a.data, n);
+  }
+  return spostaMesi(a.data, Number(scelta));   // 1, 3, 6 o 12 mesi
+}
+
+/* Mostra i campi giusti (intervallo o data) e l'anteprima della data. */
+function aggiornaControllo() {
+  const scelta = $("modulo-controllo").querySelector('input[name="quando"]:checked').value;
+  $("campi-intervallo").hidden = scelta !== "altro";
+  $("campi-data-controllo").hidden = scelta !== "data";
+  const data = dataDelControllo();
+  // "Tra 4 mesi" → "tra 4 mesi": tra parentesi sta meglio con la minuscola.
+  const quandoMinuscolo = data ? scadenza(data).charAt(0).toLowerCase() + scadenza(data).slice(1) : "";
+  $("anteprima-controllo").textContent = data ? t("anteprimaControllo", { data: dataLunga(data), quando: quandoMinuscolo }) : "";
+}
+
+/* "Aggiungi a Da prenotare": controlla la data e crea il controllo. */
+function salvaControllo(evento) {
+  evento.preventDefault();
+  const a = visitaDelControllo;
+  const entro = dataDelControllo();
+  const errore = $("errore-controllo");
+  if (!entro) {
+    errore.textContent = t("erroreControlloVuoto");
+    errore.hidden = false;
+    return;
+  }
+  if (entro <= a.data) {
+    errore.textContent = t("erroreControlloPrima", { data: dataLunga(a.data) });
+    errore.hidden = false;
+    return;
+  }
   const nuovo = {
     id: nuovoId(),
     creato: Date.now(),
@@ -1355,13 +1648,22 @@ async function programmaControllo(a) {
     medico: a.medico || "",
     data: "", ora: "", dataRicetta: "", priorita: "", nre: "", note: "",
     tipo: a.tipo || "",
-    entro: spostaMesi(a.data, mesi),
+    categoria: categoriaDi(a),
+    entro: entro,
+    controlloDi: a.id,         // ricordiamo da quale visita viene (lo scriviamo nella scheda)
+    ricetta: false,            // per il controllo serve una ricetta nuova: il promemoria dirà di chiederla
     allegati: []
   };
   appuntamenti.push(nuovo);
   salvaAppuntamenti();
+  $("finestra-controllo").close();
   disegnaTutto();
   festeggia(t("festaControllo", { data: dataLunga(nuovo.entro) }));
+}
+
+/* Il controllo già in programma per una visita (se c'è ancora da prenotare). */
+function controlloDi(a) {
+  return appuntamenti.find(function (x) { return x.controlloDi === a.id && x.stato === "da-prenotare"; });
 }
 
 /*
@@ -1559,13 +1861,22 @@ modulo.addEventListener("submit", salvaModulo);
 modulo.addEventListener("change", function (evento) {
   if (evento.target.name === "stato") aggiornaGruppi();
   if (evento.target.name === "tipo") tipoScelto();
-  if (evento.target.name === "priorita" || evento.target === campi.dataRicetta) calcolaEntro();
+  if (evento.target.name === "priorita" || evento.target.id === "campo-ha-ricetta") aggiornaGruppi();
+  // Hai appena spuntato "Hai già la ricetta?": se c'è già una priorità, ricalcoliamo la scadenza.
+  if (evento.target.id === "campo-ha-ricetta" && evento.target.checked) calcolaEntro();
+  if (evento.target.name === "priorita" || evento.target.name === "categoria" || evento.target === campi.dataRicetta) calcolaEntro();
   if (evento.target.hasAttribute("aria-invalid")) nascondiErrore();
 });
 $("chiudi-modulo").addEventListener("click", function () { finestraModulo.close(); });
 $("elimina-modulo").addEventListener("click", eliminaDalModulo);
 $("aggiungi-file").addEventListener("click", function () { $("campo-file").click(); });
 $("campo-file").addEventListener("change", fileScelti);
+
+// La finestra del prossimo controllo.
+$("modulo-controllo").addEventListener("submit", salvaControllo);
+$("modulo-controllo").addEventListener("change", function () { $("errore-controllo").hidden = true; aggiornaControllo(); });
+$("campo-quanti").addEventListener("input", aggiornaControllo);
+$("chiudi-controllo").addEventListener("click", function () { $("finestra-controllo").close(); });
 
 // La finestra della ricetta: quando si chiude, liberiamo l'indirizzo temporaneo del file.
 $("chiudi-file").addEventListener("click", function () { $("finestra-file").close(); });
@@ -1603,6 +1914,9 @@ traduciPagina();
 
 // La mascotte: la prima frase all'apertura, poi una nuova a ogni tocco.
 $("mascotte").addEventListener("click", toccaMascotte);
+// Anche toccando il fumetto la mascotte salta e cambia frase.
+// (Il fumetto non è un pulsante: per tastiera e lettori vocali c'è già la mascotte, che lo è.)
+$("fumetto").addEventListener("click", toccaMascotte);
 $("festa").addEventListener("click", chiudiFesta);
 nuovaFrase();
 

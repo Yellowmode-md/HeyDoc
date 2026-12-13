@@ -288,7 +288,29 @@
 .promemoria-quando::first-letter {
   text-transform: uppercase;
 }
-/* Nelle righe in ritardo la scritta "In ritardo di ..." è in grassetto, così non conta solo il colore. */
+/* "Chiedi la ricetta al medico" nel promemoria: una riga in più, in grassetto colorato. */
+.promemoria-ricetta {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pp-colore-primario);
+}
+/* Nelle schede di Da prenotare: la stessa frase in un riquadrino tenue, ben visibile. */
+.riga-chiedi-ricetta {
+  margin: var(--pp-spazio-1) 0 var(--pp-spazio-2);
+  padding: var(--pp-spazio-2) var(--pp-spazio-3);
+  border-radius: var(--pp-raggio-s);
+  background: var(--pp-primario-tenue);
+  color: var(--pp-testo);
+  font-weight: 700;
+}
+
+/* Le scadenze vicine (entro 7 giorni): bordo giallo, come i bollini "presto" delle schede. */
+.riga-promemoria--presto {
+  border-color: var(--pp-sole);
+  border-width: 2px;
+}
+/* Nelle righe in ritardo o vicine la scritta della scadenza è in grassetto, così non conta solo il colore. */
+.riga-promemoria--presto .promemoria-quando,
 .pp-riga--ritardo .promemoria-quando {
   color: var(--pp-testo);
   font-weight: 700;
@@ -311,8 +333,27 @@
 /* ---------- 5. LA SCHEDA DI UN APPUNTAMENTO ---------- */
 .appuntamento {
   display: flex;
+  flex-wrap: wrap;           /* così il "piede" dei Passati può andare a capo, su tutta la larghezza */
   gap: var(--pp-spazio-4);
   align-items: flex-start;
+}
+/* Il fondo delle schede dei Passati: largo quanto tutta la scheda, separato da una righina. */
+.piede-passati {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;           /* se c'è posto la matita sta accanto alle scelte, altrimenti va sotto */
+  align-items: flex-end;
+  gap: var(--pp-spazio-3);
+  padding-top: var(--pp-spazio-3);
+  border-top: 1px solid var(--pp-bordo);
+}
+.piede-passati .scelta-esito {
+  margin-top: 0;
+}
+.piede-passati .app-azioni {
+  flex: 1;
+  justify-content: flex-end;
+  margin-top: 0;
 }
 /* Il blocchetto con la data, a sinistra (come un foglietto del calendario). */
 .data-blocco {
@@ -450,6 +491,84 @@
 }
 .app-azioni .pp-bottone-icona {
   margin-left: auto;
+}
+
+/*
+  Nei Passati: "Com'è andata?" con due pastiglie, Effettuato e Annullato.
+  Finché non ne scegli una sono entrambe "vuote" (solo il bordo).
+  Effettuato acceso = turchese (fatto); Annullato acceso = grigio (non è un errore, solo non è successo).
+*/
+.scelta-esito {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pp-spazio-2);
+  margin-top: var(--pp-spazio-3);
+}
+.esito-domanda {
+  flex-basis: 100%;
+  margin-bottom: calc(-1 * var(--pp-spazio-1));
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pp-testo-tenue);
+}
+.pulsante-esito {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 var(--pp-spazio-4) 0 var(--pp-spazio-3);
+  border: 1.5px solid var(--pp-bordo);
+  border-radius: var(--pp-raggio-pillola);
+  background: var(--pp-superficie);
+  color: var(--pp-testo);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background var(--pp-veloce), border-color var(--pp-veloce);
+}
+.pulsante-esito:hover {
+  border-color: var(--pp-accento);
+}
+.pulsante-esito .icona svg {
+  width: 18px;
+  height: 18px;
+}
+.pulsante-esito--effettuato[aria-pressed="true"] {
+  background: var(--pp-stato-fatto);
+  border-color: var(--pp-stato-fatto);
+  color: var(--pp-ink);
+}
+.pulsante-esito--annullato[aria-pressed="true"] {
+  background: var(--pp-grigio-tenue);
+  border-color: var(--pp-grigio);
+  color: var(--pp-testo);
+}
+/* La finestra del prossimo controllo. */
+.testo-controllo {
+  margin: 0 0 var(--pp-spazio-4);
+}
+.scelta-quando {
+  margin-bottom: var(--pp-spazio-4);
+}
+/* L'anteprima della data che verrà fuori: un riquadrino tenue, ben leggibile. */
+.anteprima-controllo {
+  margin: var(--pp-spazio-2) 0 0;
+  padding: var(--pp-spazio-3) var(--pp-spazio-4);
+  border-radius: var(--pp-raggio-m);
+  background: var(--pp-primario-tenue);
+  font-weight: 650;
+}
+.anteprima-controllo:empty {
+  display: none;
+}
+
+/* Una visita annullata: il titolo barrato e più tenue, così si distingue a colpo d'occhio. */
+.appuntamento--annullato .app-titolo {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  color: var(--pp-testo-tenue);
 }
 
 /* ---------- 6. GLI ALLEGATI (le ricette) ---------- */
@@ -593,13 +712,51 @@
   outline: 3px solid var(--pp-accento);
   outline-offset: 2px;
 }
-.scelta-priorita {
+/*
+  Il riquadro "Hai già la ricetta?": tinta tenue con la casella grande da spuntare.
+  Quando è spuntato il bordo diventa del colore principale, e la frase di aiuto sparisce.
+*/
+.box-ricetta {
+  align-items: flex-start;
+  margin-bottom: var(--pp-spazio-4);
+  padding: var(--pp-spazio-3) var(--pp-spazio-4);
+  border: 1.5px solid transparent;
+  border-radius: var(--pp-raggio-m);
+  background: var(--pp-primario-tenue);
+  cursor: pointer;
+  transition: border-color var(--pp-veloce);
+}
+.box-ricetta input {
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+.box-ricetta span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.aiuto-ricetta {
+  font-size: 13px;
+  color: var(--pp-testo-tenue);
+}
+.box-ricetta:has(input:checked) {
+  border-color: var(--pp-colore-primario);
+}
+.box-ricetta input:checked + span .aiuto-ricetta {
+  display: none;
+}
+
+/* Le scelte della priorità e (solo con la D) "visita o esame?": stesso aspetto. */
+.scelta-priorita,
+.scelta-categoria {
   margin-bottom: var(--pp-spazio-4);
 }
-.scelta-priorita legend {
+.scelta-priorita legend,
+.scelta-categoria legend {
   width: 100%;
 }
-.scelta-priorita small {
+.scelta-priorita small,
+.scelta-categoria small {
   font-weight: 500;
   opacity: 0.8;
 }
@@ -760,6 +917,12 @@
   margin: 0 0 24px 10px;
   font-size: 15px;
   line-height: 1.35;
+}
+/* Il fumetto della mascotte in agenda si può toccare (la fa saltare): la manina lo fa capire. */
+#fumetto {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 .fumetto-lato::after {
   left: -9px;

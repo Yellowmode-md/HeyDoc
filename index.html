@@ -360,28 +360,56 @@
 
       <!-- Solo per quelli DA PRENOTARE: priorità della ricetta e data entro cui farlo. -->
       <div class="solo-prenotare">
+        <!--
+          "Hai già la ricetta?": un riquadro con la casella da spuntare.
+          Spuntata → compaiono i campi della ricetta (priorità, data, NRE).
+          Non spuntata → li nascondiamo, e nel promemoria scriveremo di chiedere la ricetta al medico.
+        -->
+        <label class="pp-casella box-ricetta">
+          <input type="checkbox" id="campo-ha-ricetta">
+          <span>
+            <strong data-testo="haiRicetta">Hai già la ricetta?</strong>
+            <small id="aiuto-ricetta" class="aiuto-ricetta" data-testo="aiutoSenzaRicetta">Se non ce l'hai, nel promemoria ti ricordo di chiederla al medico.</small>
+          </span>
+        </label>
+
+        <!-- I campi della ricetta: si vedono solo se hai spuntato la casella qui sopra. -->
+        <div id="campi-ricetta" class="campi-ricetta" hidden>
         <fieldset class="pp-gruppo-chip scelta-priorita">
           <legend class="pp-label" data-html="prioritaRicetta">Priorità scritta sulla ricetta <span class="facoltativo">(facoltativa)</span></legend>
           <label class="pp-chip"><input type="radio" name="priorita" value="" checked><span data-testo="nessuna">Nessuna</span></label>
           <label class="pp-chip"><input type="radio" name="priorita" value="U"><span>U <small data-testo="ore72">72 ore</small></span></label>
           <label class="pp-chip"><input type="radio" name="priorita" value="B"><span>B <small data-testo="giorni10">10 giorni</small></span></label>
-          <label class="pp-chip"><input type="radio" name="priorita" value="D"><span>D <small data-testo="giorni30">30 giorni</small></span></label>
+          <label class="pp-chip"><input type="radio" name="priorita" value="D"><span>D <small data-testo="giorni3060">30 / 60 giorni</small></span></label>
           <label class="pp-chip"><input type="radio" name="priorita" value="P"><span>P <small data-testo="giorni120">120 giorni</small></span></label>
         </fieldset>
-        <div class="due-colonne">
-          <div class="pp-gruppo-campo">
-            <label class="pp-label" for="campo-data-ricetta" data-testo="dataRicetta">Data della ricetta</label>
-            <input id="campo-data-ricetta" class="pp-campo" type="date">
-          </div>
-          <div class="pp-gruppo-campo">
-            <label class="pp-label" for="campo-entro" data-testo="entroIl">Da fare entro il</label>
-            <input id="campo-entro" class="pp-campo" type="date">
-          </div>
+        <!--
+          Solo con la priorità D: i giorni cambiano se è una visita (30) o un esame strumentale (60).
+          Il JavaScript sceglie già quella giusta in base al tipo (es. Colonscopia = esame), ma puoi cambiarla.
+        -->
+        <fieldset id="gruppo-categoria" class="pp-gruppo-chip scelta-categoria" hidden>
+          <legend class="pp-label" data-testo="categoriaDomanda">È una visita o un esame?</legend>
+          <label class="pp-chip"><input type="radio" name="categoria" value="visita" checked><span><span data-testo="categoriaVisita">Visita</span> <small data-testo="giorni30">30 giorni</small></span></label>
+          <label class="pp-chip"><input type="radio" name="categoria" value="esame"><span><span data-testo="categoriaEsame">Esame strumentale</span> <small data-testo="giorni60">60 giorni</small></span></label>
+        </fieldset>
+        <div class="pp-gruppo-campo">
+          <label class="pp-label" for="campo-data-ricetta" data-testo="dataRicetta">Data della ricetta</label>
+          <input id="campo-data-ricetta" class="pp-campo" type="date">
         </div>
-        <p class="pp-aiuto aiuto-entro" data-testo="aiutoEntro">Se scegli la priorità, la data si calcola da sola (per gli esami con priorità D i giorni sono 60). Per un controllo periodico scrivi tu quando dovresti farlo.</p>
+        </div>
+
+        <!-- "Da fare entro": c'è sempre (anche senza ricetta, es. per un controllo periodico). -->
+        <div class="pp-gruppo-campo">
+          <label class="pp-label" for="campo-entro" data-testo="entroIl">Da fare entro il</label>
+          <input id="campo-entro" class="pp-campo" type="date">
+        </div>
+        <!-- Due aiuti diversi: con la ricetta spiega le priorità, senza dice di scrivere tu la data. -->
+        <p id="aiuto-entro" class="pp-aiuto aiuto-entro" data-testo="aiutoEntro">Se scegli la priorità, la data si calcola da sola contando dalla data della ricetta: U 72 ore, B 10 giorni, D 30 giorni per le visite e 60 per gli esami strumentali, P 120 giorni. Puoi sempre cambiarla: verifica i tempi con il CUP. Per un controllo periodico scrivi tu quando dovresti farlo.</p>
+        <p id="aiuto-entro-libero" class="pp-aiuto aiuto-entro" data-testo="aiutoEntroLibero" hidden>Facoltativo: scrivi entro quando dovresti farlo, per esempio per un controllo periodico.</p>
       </div>
 
-      <div class="pp-gruppo-campo">
+      <!-- Il codice NRE: per i prenotati c'è sempre; per quelli da prenotare solo se hai la ricetta. -->
+      <div id="gruppo-nre" class="pp-gruppo-campo">
         <label class="pp-label" for="campo-nre" data-html="nre">Codice della ricetta (NRE) <span class="facoltativo">(facoltativo)</span></label>
         <!-- inputmode="text": il codice NRE ha lettere e numeri. -->
         <input id="campo-nre" class="pp-campo" type="text" placeholder="Es. 1200A1234567890" autocomplete="off" spellcheck="false">
@@ -438,6 +466,65 @@
   <dialog id="finestra-domanda" class="pp-finestra" aria-labelledby="testo-domanda">
     <p id="testo-domanda" class="testo-domanda"></p>
     <div id="pulsanti-domanda" class="pp-pila"></div>
+  </dialog>
+
+  <!--
+    ===== FINESTRA "PROSSIMO CONTROLLO" =====
+    Si apre da una visita EFFETTUATA (nei Passati). Scegli quando rifarla:
+    un intervallo veloce, un intervallo tuo (es. tra 8 settimane) o una data precisa.
+    Il controllo finisce in "Da prenotare" (NON diventa un appuntamento prenotato: la data vera la sai solo quando chiami).
+  -->
+  <dialog id="finestra-controllo" class="pp-finestra finestra-modulo" aria-labelledby="titolo-controllo">
+    <form id="modulo-controllo" novalidate>
+      <div class="testa-modulo">
+        <h2 id="titolo-controllo" class="pp-h3" data-testo="prossimoControllo">Prossimo controllo</h2>
+        <button type="button" id="chiudi-controllo" class="pp-bottone-icona" aria-label="Chiudi" data-etichetta="chiudi">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+        </button>
+      </div>
+      <!-- La domanda con il nome della visita: la scrive il JavaScript. -->
+      <p id="testo-controllo" class="testo-controllo"></p>
+
+      <fieldset class="pp-gruppo-chip scelta-quando">
+        <legend class="pp-label" data-testo="quandoControllo">Quando?</legend>
+        <label class="pp-chip"><input type="radio" name="quando" value="1"><span data-testo="tra1Mese">Tra 1 mese</span></label>
+        <label class="pp-chip"><input type="radio" name="quando" value="3"><span data-testo="tra3Mesi">Tra 3 mesi</span></label>
+        <label class="pp-chip"><input type="radio" name="quando" value="6" checked><span data-testo="tra6Mesi">Tra 6 mesi</span></label>
+        <label class="pp-chip"><input type="radio" name="quando" value="12"><span data-testo="tra1Anno">Tra 1 anno</span></label>
+        <label class="pp-chip"><input type="radio" name="quando" value="altro"><span data-testo="altroIntervallo">Altro intervallo</span></label>
+        <label class="pp-chip"><input type="radio" name="quando" value="data"><span data-testo="dataPrecisa">Data precisa</span></label>
+      </fieldset>
+
+      <!-- "Altro intervallo": un numero e l'unità (settimane, mesi, anni). -->
+      <div id="campi-intervallo" class="due-colonne" hidden>
+        <div class="pp-gruppo-campo">
+          <label class="pp-label" for="campo-quanti" data-testo="traQuanti">Tra quanti</label>
+          <input id="campo-quanti" class="pp-campo" type="number" min="1" max="99" step="1" value="2" inputmode="numeric">
+        </div>
+        <div class="pp-gruppo-campo">
+          <label class="pp-label" for="campo-unita" data-testo="unita">Settimane, mesi o anni</label>
+          <select id="campo-unita" class="pp-campo">
+            <option value="settimane" data-testo="settimane">settimane</option>
+            <option value="mesi" data-testo="mesi" selected>mesi</option>
+            <option value="anni" data-testo="anni">anni</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- "Data precisa": un giorno sul calendario. -->
+      <div id="campi-data-controllo" class="pp-gruppo-campo" hidden>
+        <label class="pp-label" for="campo-data-controllo" data-testo="entroIl">Da fare entro il</label>
+        <input id="campo-data-controllo" class="pp-campo" type="date">
+      </div>
+
+      <!-- Qui vedi subito la data che verrà fuori (aria-live: i lettori vocali la leggono quando cambia). -->
+      <p id="anteprima-controllo" class="anteprima-controllo" aria-live="polite"></p>
+      <p id="errore-controllo" class="pp-messaggio-errore" role="alert" hidden></p>
+
+      <div class="pulsanti-modulo">
+        <button type="submit" class="pp-bottone pp-bottone--pieno" data-testo="aggiungiControllo">Aggiungi a Da prenotare</button>
+      </div>
+    </form>
   </dialog>
 
   <!--
