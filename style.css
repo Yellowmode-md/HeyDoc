@@ -356,10 +356,22 @@
 
 /* ---------- 5. LA SCHEDA DI UN APPUNTAMENTO ---------- */
 .appuntamento {
+  position: relative;        /* serve al bollino nell'angolo (vedi .badge-angolo) */
   display: flex;
   flex-wrap: wrap;           /* così il "piede" dei Passati può andare a capo, su tutta la larghezza */
   gap: var(--pp-spazio-4);
   align-items: flex-start;
+}
+/*
+  Il bollino "Domani", "Tra 8 giorni"…: in alto a destra, a metà sul bordo della scheda.
+  Il bordino del colore della scheda lo "stacca" dal bordo, come un'etichetta appoggiata sopra.
+  I colori dei bollini sono pieni (non trasparenti), così anche fuori dalla scheda si leggono bene.
+*/
+.badge-angolo {
+  position: absolute;
+  top: -11px;
+  right: var(--pp-spazio-4);
+  border: 2px solid var(--pp-superficie);
 }
 /* Il fondo delle schede dei Passati: largo quanto tutta la scheda, separato da una righina. */
 .piede-passati {
@@ -458,12 +470,19 @@
   flex: 1;
   min-width: 0;              /* i testi lunghi vanno a capo invece di allargare la scheda */
 }
+/*
+  Icona + titolo sulla stessa riga: se il titolo è lungo va a capo restando ACCANTO all'icona
+  (il bollino dei giorni non è più qui in mezzo: sta nell'angolo della scheda).
+*/
 .app-testa {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--pp-spazio-2);
   margin-bottom: var(--pp-spazio-2);
+}
+.app-testa .app-titolo {
+  flex: 1;
+  min-width: 0;
 }
 .app-testa .icona-tipo {
   width: 26px;

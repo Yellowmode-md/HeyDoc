@@ -849,19 +849,23 @@ function schedaAppuntamento(a, contesto) {
   const corpo = crea("div", "app-corpo");
   const testa = crea("div", "app-testa");
   testa.append(iconaTipo(a.tipo), crea("h3", "app-titolo", a.titolo));
+  /*
+    Il bollino "Tra 3 giorni", "Domani"…: sta nell'angolo in alto a destra della scheda,
+    a cavallo del bordo (classe "badge-angolo"), così il titolo ha tutto lo spazio.
+  */
   if (contesto === "prenotare" && a.entro) {
     const n = giorniTra(oggi(), a.entro);
-    testa.append(crea("span", "pp-badge" + (n < 0 ? " badge-ritardo" : n <= 7 ? " badge-presto" : ""), scadenza(a.entro)));
+    testa.append(crea("span", "pp-badge badge-angolo" + (n < 0 ? " badge-ritardo" : n <= 7 ? " badge-presto" : ""), scadenza(a.entro)));
   } else if (contesto === "agenda") {
     // Oggi e domani: bollino pieno e bordo colorato sulla scheda, così li riconosci al volo.
     const n = giorniTra(oggi(), a.data);
     const classeBollino = n === 0 ? " badge-oggi" : n === 1 ? " badge-presto" : "";
     if (n === 0) scheda.classList.add("appuntamento--oggi");
     if (n === 1) scheda.classList.add("appuntamento--domani");
-    testa.append(crea("span", "pp-badge" + classeBollino, quando(a.data)));
+    testa.append(crea("span", "pp-badge badge-angolo" + classeBollino, quando(a.data)));
   } else if (contesto === "passati") {
     // Un bollino neutro: se è andata bene o no lo dicono i pulsanti Effettuato / Annullato.
-    testa.append(crea("span", "pp-badge", quando(a.data)));
+    testa.append(crea("span", "pp-badge badge-angolo", quando(a.data)));
   }
   corpo.append(testa);
 
