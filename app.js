@@ -178,7 +178,9 @@ const TESTI = {
     tra6Mesi: "Tra 6 mesi",
     tra1Anno: "Tra 1 anno",
     ricettaNre: "Ricetta NRE {nre}",
-    copiaSalvata: "Copia salvata: la trovi tra i download",
+    copiaSalvata: "Copia salvata",
+    copiaNonSalvata: "Copia non salvata",
+    copiaScaricata: "Controlla che la copia sia tra i tuoi download",
     copiaNonValida: "Questo file non è una copia di I miei appuntamenti",
     domandaCarica: "Vuoi sostituire tutti i dati con quelli della copia? Appuntamenti nella copia: {n}.",
     carica: "Carica",
@@ -220,6 +222,11 @@ const TESTI = {
       ortopedico:   ["Ortopedico", "Visita ortopedica"],
       analisi:      ["Analisi", "Analisi del sangue"],
       ecografia:    ["Ecografia", "Ecografia"],
+      neurologo:    ["Neurologo", "Visita neurologica"],
+      otorino:      ["Otorino", "Visita otorinolaringoiatrica"],
+      tac:          ["TAC", "TAC"],
+      risonanza:    ["Risonanza", "Risonanza magnetica"],
+      pet:          ["PET", "PET"],
       altro:        ["Altro", ""]
     }
   },
@@ -372,7 +379,9 @@ const TESTI = {
     tra6Mesi: "In 6 months",
     tra1Anno: "In 1 year",
     ricettaNre: "Prescription NRE {nre}",
-    copiaSalvata: "Copy saved: you'll find it in your downloads",
+    copiaSalvata: "Copy saved",
+    copiaNonSalvata: "Copy not saved",
+    copiaScaricata: "Check that the copy is in your downloads",
     copiaNonValida: "This file isn't a copy of My appointments",
     domandaCarica: "Replace all your data with the copy's? Appointments in the copy: {n}.",
     carica: "Load",
@@ -412,6 +421,11 @@ const TESTI = {
       ortopedico:   ["Orthopaedist", "Orthopaedic visit"],
       analisi:      ["Blood test", "Blood test"],
       ecografia:    ["Ultrasound", "Ultrasound"],
+      neurologo:    ["Neurologist", "Neurology visit"],
+      otorino:      ["ENT", "ENT visit"],
+      tac:          ["CT scan", "CT scan"],
+      risonanza:    ["MRI", "MRI scan"],
+      pet:          ["PET scan", "PET scan"],
       altro:        ["Other", ""]
     }
   }
@@ -672,7 +686,8 @@ const TIPI = {
   dermatologo:  { colore: "corallo",
     disegno: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><circle cx="10.5" cy="10.5" r="1.8"/>' },
   colonscopia:  { colore: "turchese", esame: true,    // esame: true = "esame strumentale" (conta per la priorità D)
-    disegno: '<path d="M6 4.5h11a2.6 2.6 0 0 1 0 5.2H8a2.6 2.6 0 0 0 0 5.2h9a2.6 2.6 0 0 1 0 5.2H6"/>' },
+    // L'intestino crasso: un tubo a "U" rovesciata che sale, gira e scende verso il centro.
+    disegno: '<path d="M5 20V9.5A5 5 0 0 1 10 4.5h4a5 5 0 0 1 5 5V16a4 4 0 0 1-4 4h-3V16h2.5a.5.5 0 0 0 .5-.5V9.5A1 1 0 0 0 14 8.5h-4a1 1 0 0 0-1 1V20z"/>' },
   gastroscopia: { colore: "turchese", esame: true,
     disegno: '<path d="M9.5 3v5.5c0 1.5 1 2.5 2.5 2.5h1.5a5 5 0 0 1 0 10H10a4.5 4.5 0 0 1-4.5-4.5V15"/>' },
   oculista:     { colore: "viola",
@@ -687,6 +702,21 @@ const TIPI = {
     disegno: '<path d="M12 3.5C9 8 6.5 11 6.5 14.5a5.5 5.5 0 0 0 11 0C17.5 11 15 8 12 3.5z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>' },
   ecografia:    { colore: "viola", esame: true,
     disegno: '<rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8 20h8M12 16.5V20M8.5 13a3.5 3.5 0 0 1 7 0M10.5 13a1.5 1.5 0 0 1 3 0"/>' },
+  // Il cervello: due metà con le pieghe.
+  neurologo:    { colore: "viola",
+    disegno: '<path d="M12 5.5A3 3 0 0 0 6.6 4.6 3.2 3.2 0 0 0 4.2 9a3.3 3.3 0 0 0 .6 5.4A3.3 3.3 0 0 0 8.3 19.4 3 3 0 0 0 12 18.5z"/><path d="M12 5.5a3 3 0 0 1 5.4-.9A3.2 3.2 0 0 1 19.8 9a3.3 3.3 0 0 1-.6 5.4 3.3 3.3 0 0 1-3.5 5A3 3 0 0 1 12 18.5z"/><path d="M12 5.5v13M7.5 9.5c1.3 0 2.2.8 2.2 2.2M16.5 9.5c-1.3 0-2.2.8-2.2 2.2M7.5 15c.8-.6 1.6-.7 2.5-.3M16.5 15c-.8-.6-1.6-.7-2.5-.3"/>' },
+  // L'orecchio.
+  otorino:      { colore: "corallo",
+    disegno: '<path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 3.2-2.6 4-3.2 6.4-.5 2.2-1.7 3.6-3.8 3.6a3 3 0 0 1-3-2.6"/><path d="M9.5 10a2.5 2.5 0 0 1 5 0c0 1.5-1.4 1.8-1.8 3"/>' },
+  // La TAC: l'anello della macchina, visto di fronte, con il lettino che ci passa dentro.
+  tac:          { colore: "turchese", esame: true,
+    disegno: '<circle cx="12" cy="11" r="7.5"/><circle cx="12" cy="11" r="3"/><path d="M2.5 11h4.5M17 11h4.5M8 20.5h8M12 18.5v2"/>' },
+  // La risonanza MAGNETICA: la calamita a ferro di cavallo.
+  risonanza:    { colore: "rosa", esame: true,
+    disegno: '<path d="M5 4v8.5a7 7 0 0 0 14 0V4h-4.5v8.5a2.5 2.5 0 0 1-5 0V4z"/><path d="M5 8h4.5M14.5 8H19"/>' },
+  // La PET (medicina nucleare): l'atomo.
+  pet:          { colore: "sole", esame: true,
+    disegno: '<ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.2"/>' },
   altro:        { colore: "ink",
     disegno: '<path d="M6 3.5v5a4 4 0 0 0 8 0v-5"/><path d="M10 12.5v2a4.5 4.5 0 0 0 9 0v-2"/><circle cx="19" cy="10.5" r="2"/>' }
 };
@@ -1737,8 +1767,56 @@ async function esportaDati() {
     }
   }
   const copia = { app: "appuntamenti", versione: 1, appuntamenti: appuntamenti, file: file };
-  scaricaTesto(JSON.stringify(copia), "appuntamenti-copia-" + oggi() + ".json", "application/json");
-  PlayfulPop.avviso(t("copiaSalvata"));
+  const esito = await salvaCopiaSulDispositivo(JSON.stringify(copia), "appuntamenti-copia-" + oggi() + ".json");
+  // Il messaggio dice la verità: "salvata" SOLO se il sistema ci ha confermato che l'hai salvata.
+  if (esito === "salvata") PlayfulPop.avviso(t("copiaSalvata"));
+  else if (esito === "annullata") PlayfulPop.avviso(t("copiaNonSalvata"));
+  else PlayfulPop.avviso(t("copiaScaricata"));
+}
+
+/*
+  Salva il file della copia nel modo più sicuro che il dispositivo permette.
+  Restituisce:
+    "salvata"   → il sistema ci ha confermato che l'hai salvata (o condivisa, es. in File o su Drive);
+    "annullata" → hai chiuso la finestra senza salvare;
+    "scaricata" → abbiamo usato il download normale: lì il browser NON ci dice se è andato a buon fine.
+*/
+async function salvaCopiaSulDispositivo(testo, nome) {
+  const blob = new Blob([testo], { type: "application/json" });
+
+  // 1) Computer (Chrome, Edge): la finestra "Salva con nome". Si chiude solo dopo che il file è scritto.
+  if (window.showSaveFilePicker) {
+    try {
+      const destinazione = await window.showSaveFilePicker({
+        suggestedName: nome,
+        types: [{ description: "Copia dei dati", accept: { "application/json": [".json"] } }]
+      });
+      const scrittura = await destinazione.createWritable();
+      await scrittura.write(blob);
+      await scrittura.close();
+      return "salvata";
+    } catch (errore) {
+      if (errore.name === "AbortError") return "annullata";
+      // Altri problemi (es. permesso negato): proviamo i modi successivi.
+    }
+  }
+
+  // 2) Telefono (iPhone, Android): la finestra "Condividi", da cui scegli "Salva su File", Drive...
+  //    Ci risponde "fatto" solo se scegli davvero dove mandarla; se la chiudi, ci dice "annullato".
+  const fileCopia = new File([blob], nome, { type: "application/json" });
+  if (navigator.canShare && navigator.canShare({ files: [fileCopia] })) {
+    try {
+      await navigator.share({ files: [fileCopia], title: nome });
+      return "salvata";
+    } catch (errore) {
+      if (errore.name === "AbortError") return "annullata";
+      // Es. "NotAllowedError" (il browser non ha aperto la finestra): usiamo il download normale.
+    }
+  }
+
+  // 3) Ultima possibilità: il download normale (qui non possiamo sapere se l'hai tenuto).
+  scaricaTesto(testo, nome, "application/json");
+  return "scaricata";
 }
 
 /* "Carica una copia": sostituisce tutto con i dati del file scelto. */
