@@ -1,0 +1,1312 @@
+/* =====================================================================
+   PLAYFUL POP — il design system da riusare in tutte le tue app
+   ---------------------------------------------------------------------
+   Come si usa in un'app nuova:
+     1. copia questo file nella cartella dell'app;
+     2. nell'<head> dell'index.html scrivi:
+          <link rel="stylesheet" href="playful-pop.css">
+          <link rel="stylesheet" href="style.css">   ← le regole SOLO di quell'app
+     3. usa le classi qui sotto (pp-bottone, pp-card, pp-campo...) e,
+        nello style.css dell'app, le variabili (var(--pp-colore-primario)...).
+
+   Tutte le classi e le variabili iniziano con "pp-" (Playful Pop):
+   così non si confondono mai con quelle scritte apposta per un'app.
+
+   Indice
+     1. Colori (tema chiaro)        8. Chip e etichette
+     2. Colori (tema scuro)         9. Card
+     3. Caratteri, spazi, angoli   10. Menu in basso
+     4. Base della pagina          11. Finestra e avviso
+     5. Titoli e testi             12. Decorazioni (sfera 3D, brillantini)
+     6. Pulsanti                   12 bis. Segni a mano, texture, retino, fumetto
+                                   13. Utilità
+     7. Campi dei moduli           14. Meno movimento
+   ===================================================================== */
+
+
+/* ---------- 1. COLORI — TEMA CHIARO ----------
+   I nomi dei colori sono quelli del documento PLAYFUL-POP-DESIGN-SYSTEM.md.
+   Sotto ci sono i "ruoli": usa SEMPRE i ruoli nelle app (es. --pp-testo, non --pp-ink),
+   così il tema scuro funziona da solo. */
+:root {
+  /* La tavolozza principale */
+  --pp-ink: #171426;
+  --pp-viola: #9B7CF4;
+  --pp-viola-profondo: #6E4FD8;   /* aggiunta: il viola per testi e pulsanti con scritta bianca (si legge bene) */
+  --pp-rosa: #F36DB8;
+  --pp-corallo: #FF704F;
+  --pp-sole: #FFD34F;
+  --pp-turchese: #45C9BD;
+  --pp-crema: #FFF9F3;
+  --pp-bianco: #FFFFFF;
+
+  /* La tavolozza di supporto (sfondi tenui) */
+  --pp-lilla-tenue: #E9DFFC;
+  --pp-lavanda-tenue: #C9B6FA;
+  --pp-rosa-tenue: #FBE0EF;
+  --pp-turchese-tenue: #D8F3EF;
+  --pp-pesca: #FFE0D0;
+  --pp-grigio-tenue: #F2F0F4;
+  --pp-grigio: #817D8B;
+
+  /* I RUOLI: cosa usa ogni parte dell'interfaccia */
+  --pp-sfondo: var(--pp-bianco);             /* lo sfondo della pagina: bianco pulito (la crema sembrava "vecchia") */
+  --pp-superficie: var(--pp-bianco);         /* card, campi, finestre */
+  --pp-superficie-tenue: var(--pp-grigio-tenue);
+  --pp-testo: var(--pp-ink);
+  --pp-testo-tenue: #66626F;                 /* testi secondari: contrasto 5,9 sul bianco e 5,2 sul grigio tenue */
+  --pp-bordo: #E8E3E9;
+
+  --pp-colore-primario: var(--pp-viola-profondo);  /* pulsanti principali, selezioni */
+  --pp-su-primario: #FFFFFF;                        /* il testo sopra il colore primario */
+  --pp-primario-tenue: var(--pp-lilla-tenue);       /* sfondo delle cose selezionate */
+  --pp-accento: var(--pp-viola);                    /* dettagli decorativi, anelli di focus */
+
+  /* Colori di stato: sempre insieme a un testo o un'icona, mai da soli */
+  --pp-errore: #C42B47;                      /* 4,6 sul rosa tenue */
+  --pp-errore-tenue: #FDE4E8;
+  --pp-successo: #15695F;                    /* 5,6 sul turchese tenue */
+  --pp-successo-tenue: var(--pp-turchese-tenue);
+  --pp-attenzione: #9A3A16;                  /* 5,6 sulla pesca */
+  --pp-attenzione-tenue: var(--pp-pesca);
+
+  /* Ombre morbide */
+  --pp-ombra-lieve: 0 3px 12px rgba(35, 25, 55, 0.05);
+  --pp-ombra-card: 0 6px 22px rgba(35, 25, 55, 0.07);
+  --pp-ombra-sospesa: 0 12px 32px rgba(35, 25, 55, 0.12);
+
+  color-scheme: light;   /* dice al browser che il tema è chiaro (barre di scorrimento, calendari...) */
+}
+
+
+/* ---------- 2. COLORI — TEMA SCURO ----------
+   Si attiva quando <html> ha data-tema="scuro" (lo mette playful-pop.js).
+   Cambiamo solo i RUOLI: tutto il resto si adatta da solo.
+
+   Tutti i colori sono stati MISURATI (contrasto WCAG, il numero tra parentesi):
+   - i testi sono almeno 4,5 sul loro sfondo (quasi tutti sopra 5,5);
+   - i riquadri interni (es. la pastiglia dell'orario) si staccano dalla card (1,43);
+   - i bordi si vedono (1,8). Prima alcuni grigi erano a 1,15: sembravano un errore.
+   I colori tenui sono versioni SCURE ma ancora colorate (non marroni o grigiastre). */
+:root[data-tema="scuro"] {
+  --pp-sfondo: #0E0C14;
+  --pp-superficie: #1F1B2B;
+  --pp-superficie-tenue: #3A3356;     /* riquadri dentro le card (1,43 sulla card) */
+  --pp-testo: #F5F2FB;                /* (15 sulla card, 10,6 sui riquadri) */
+  --pp-testo-tenue: #C2BBD3;          /* (6,3 anche sui riquadri) */
+  --pp-bordo: #4A4263;                /* (1,8 sulla card: si vede) */
+
+  --pp-colore-primario: #B9A4FF;      /* (8 sulla card, 5,5 sui riquadri) */
+  --pp-su-primario: #171426;          /* nel buio, scritta scura sul viola chiaro (8,4) */
+  --pp-primario-tenue: #382E63;       /* (il primario sopra: 5,6) */
+  --pp-accento: #B9A4FF;
+
+  /* I tenui diventano versioni scure degli stessi colori */
+  --pp-lilla-tenue: #382E63;
+  --pp-lavanda-tenue: #5B4C93;
+  --pp-rosa-tenue: #4A2142;
+  --pp-turchese-tenue: #123F3B;
+  --pp-pesca: #4F2230;                /* corallo scuro (prima era marrone): l'attenzione sopra è 7 */
+  --pp-grigio-tenue: #3A3356;
+
+  --pp-errore: #FF93A6;               /* (6,7 sul suo tenue) */
+  --pp-errore-tenue: #461E2B;
+  --pp-successo: #6FE3D4;             /* (7,6 sul turchese tenue) */
+  --pp-attenzione: #FFAA8A;           /* (7 sulla pesca) */
+
+  --pp-ombra-lieve: 0 3px 12px rgba(0, 0, 0, 0.25);
+  --pp-ombra-card: 0 6px 22px rgba(0, 0, 0, 0.3);
+  --pp-ombra-sospesa: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
+}
+
+
+/* ---------- 3. CARATTERI, SPAZI, ANGOLI, MOVIMENTO ---------- */
+:root {
+  /* I caratteri del documento, se sono già sul computer/telefono; altrimenti quello di sistema.
+     (Non scarichiamo niente da internet: l'app funziona anche senza rete.)
+
+     LICENZE — tutti gratuiti, anche per app che vendi:
+     - Nunito Sans, DM Sans, Inter: licenza SIL Open Font License (OFL). Puoi usarli,
+       metterli dentro le tue app e modificarli come vuoi. Unico limite: non puoi
+       vendere il FILE del carattere da solo.
+     - system-ui, -apple-system, Segoe UI, Roboto: sono i caratteri già dentro il telefono
+       o il computer di chi usa l'app. Non li distribuiamo noi, quindi non serve nessuna licenza.
+     Se aggiungi un carattere nuovo, sceglilo da fonts.google.com o fontsource.org
+     e controlla che la licenza sia "OFL" o "Apache 2.0". */
+  --pp-font: "Nunito Sans", "DM Sans", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Spazi: tutti multipli di 4px */
+  --pp-spazio-1: 4px;
+  --pp-spazio-2: 8px;
+  --pp-spazio-3: 12px;
+  --pp-spazio-4: 16px;
+  --pp-spazio-5: 20px;
+  --pp-spazio-6: 24px;
+  --pp-spazio-8: 32px;
+  --pp-spazio-10: 40px;
+  --pp-spazio-12: 48px;
+  --pp-spazio-16: 64px;
+
+  /* Angoli arrotondati */
+  --pp-raggio-s: 10px;     /* campi, controlli piccoli */
+  --pp-raggio-m: 16px;     /* pulsanti, card piccole */
+  --pp-raggio-l: 22px;     /* card principali */
+  --pp-raggio-xl: 28px;    /* card in evidenza */
+  --pp-raggio-pillola: 999px;
+
+  /* Durata delle transizioni */
+  --pp-veloce: 150ms;
+  --pp-normale: 200ms;
+
+  /* L'altezza minima di tutto ciò che si tocca (comoda per il dito) */
+  --pp-tocco: 48px;
+}
+
+
+/* ---------- 4. BASE DELLA PAGINA ---------- */
+
+/* box-sizing: le misure includono bordo e spaziatura interna (molto più facile da calcolare). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--pp-font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--pp-testo);
+  background: var(--pp-sfondo);
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--pp-normale), color var(--pp-normale);
+}
+
+/* "hidden" deve nascondere SEMPRE, anche se una classe dice display:flex. */
+[hidden] {
+  display: none !important;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Il contenitore della pagina: stretto sul telefono, centrato sui computer. */
+.pp-pagina {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--pp-spazio-5) var(--pp-spazio-4) calc(var(--pp-spazio-16) + var(--pp-spazio-12));
+}
+@media (min-width: 900px) {
+  .pp-pagina--larga {
+    max-width: 1040px;
+  }
+}
+
+/* Quando navighi con la tastiera, l'elemento attivo ha un anello viola ben visibile. */
+:focus-visible {
+  outline: 3px solid var(--pp-accento);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 5. TITOLI E TESTI ---------- */
+h1, h2, h3, h4 {
+  margin: 0 0 var(--pp-spazio-2);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.pp-display { font-size: clamp(36px, 9vw, 48px); font-weight: 800; line-height: 1.05; }
+h1, .pp-h1 { font-size: clamp(28px, 7vw, 34px); font-weight: 800; }
+h2, .pp-h2 { font-size: clamp(22px, 5.5vw, 26px); font-weight: 750; }
+h3, .pp-h3 { font-size: 19px; font-weight: 700; }
+p { margin: 0 0 var(--pp-spazio-3); }
+
+.pp-piccolo { font-size: 14px; }
+.pp-tenue { color: var(--pp-testo-tenue); }
+.pp-etichetta-testo { font-size: 13px; font-weight: 700; }
+
+
+/* ---------- 6. PULSANTI ----------
+   <button class="pp-bottone">Salva</button>                    → principale (viola)
+   <button class="pp-bottone pp-bottone--secondario">…</button> → bianco con bordo
+   <button class="pp-bottone pp-bottone--testo">…</button>      → solo testo
+   <button class="pp-bottone pp-bottone--pericolo">…</button>   → per eliminare
+   <button class="pp-bottone-icona" aria-label="…">svg</button> → tondo, solo icona
+   Aggiungi "pp-bottone--pieno" per occupare tutta la larghezza. */
+.pp-bottone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pp-spazio-2);
+  min-height: var(--pp-tocco);
+  padding: 0 var(--pp-spazio-5);
+  border: 1.5px solid transparent;
+  border-radius: var(--pp-raggio-m);
+  background: var(--pp-colore-primario);
+  color: var(--pp-su-primario);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--pp-veloce), background var(--pp-veloce), box-shadow var(--pp-veloce);
+}
+.pp-bottone:hover {
+  box-shadow: var(--pp-ombra-card);
+  transform: translateY(-1px);
+}
+.pp-bottone:active {
+  transform: translateY(1px) scale(0.98);   /* si "schiaccia" un po' quando lo premi */
+  box-shadow: none;
+}
+.pp-bottone:disabled,
+.pp-bottone[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.pp-bottone--pieno {
+  width: 100%;
+}
+.pp-bottone--secondario {
+  background: var(--pp-superficie);
+  color: var(--pp-testo);
+  border-color: var(--pp-bordo);
+}
+.pp-bottone--secondario:hover {
+  background: var(--pp-primario-tenue);
+}
+.pp-bottone--testo {
+  background: transparent;
+  color: var(--pp-colore-primario);
+  padding: 0 var(--pp-spazio-3);
+}
+.pp-bottone--testo:hover {
+  background: var(--pp-primario-tenue);
+  box-shadow: none;
+}
+.pp-bottone--pericolo {
+  background: transparent;
+  color: var(--pp-errore);
+  border-color: var(--pp-errore);
+}
+.pp-bottone--pericolo:hover {
+  background: var(--pp-errore-tenue);
+}
+/* Mentre aspetta (es. salvataggio): aggiungi la classe pp-in-corso → compare una rotellina. */
+.pp-bottone.pp-in-corso {
+  pointer-events: none;
+  opacity: 0.8;
+}
+.pp-bottone.pp-in-corso::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: pp-gira 0.7s linear infinite;
+}
+@keyframes pp-gira {
+  to { transform: rotate(360deg); }
+}
+
+.pp-bottone svg,
+.pp-bottone-icona svg,
+.pp-icona {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;     /* le icone hanno le punte arrotondate, come chiede il documento */
+  stroke-linejoin: round;
+}
+
+.pp-bottone-icona {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--pp-superficie-tenue);
+  color: var(--pp-testo);
+  cursor: pointer;
+  transition: background var(--pp-veloce), transform var(--pp-veloce);
+}
+.pp-bottone-icona:hover {
+  background: var(--pp-primario-tenue);
+  color: var(--pp-colore-primario);
+}
+.pp-bottone-icona:active {
+  transform: scale(0.94);
+}
+
+/*
+  Pulsanti tondi COLORATI (play, cuore, salva, condividi…): il cerchio è pieno,
+  l'icona resta una linea pulita. Scritta/icona Ink sui colori chiari, crema sull'Ink.
+  <button class="pp-bottone-icona pp-bottone-icona--rosa" aria-label="Mi piace">svg</button>
+*/
+.pp-bottone-icona--ink,
+.pp-bottone-icona--viola,
+.pp-bottone-icona--rosa,
+.pp-bottone-icona--sole,
+.pp-bottone-icona--turchese {
+  color: var(--pp-ink);
+}
+.pp-bottone-icona--ink      { background: var(--pp-ink); color: var(--pp-crema); }
+.pp-bottone-icona--viola    { background: var(--pp-viola); }
+.pp-bottone-icona--rosa     { background: var(--pp-rosa); }
+.pp-bottone-icona--sole     { background: var(--pp-sole); }
+.pp-bottone-icona--turchese { background: var(--pp-turchese); }
+/* Passandoci sopra: si alzano un poco, il colore resta il loro. */
+.pp-bottone-icona--ink:hover,
+.pp-bottone-icona--viola:hover,
+.pp-bottone-icona--rosa:hover,
+.pp-bottone-icona--sole:hover,
+.pp-bottone-icona--turchese:hover {
+  color: inherit;
+  transform: translateY(-2px);
+  box-shadow: var(--pp-ombra-card);
+}
+.pp-bottone-icona--ink:hover { background: var(--pp-ink); color: var(--pp-crema); }
+.pp-bottone-icona--viola:hover { background: var(--pp-viola); color: var(--pp-ink); }
+.pp-bottone-icona--rosa:hover { background: var(--pp-rosa); color: var(--pp-ink); }
+.pp-bottone-icona--sole:hover { background: var(--pp-sole); color: var(--pp-ink); }
+.pp-bottone-icona--turchese:hover { background: var(--pp-turchese); color: var(--pp-ink); }
+/* Nel tema scuro il cerchio Ink sparirebbe sullo sfondo: diventa crema con icona Ink. */
+:root[data-tema="scuro"] .pp-bottone-icona--ink,
+:root[data-tema="scuro"] .pp-bottone-icona--ink:hover {
+  background: var(--pp-crema);
+  color: var(--pp-ink);
+}
+/* Un'azione "attiva" (es. cuore già messo): l'icona si riempie. Usa aria-pressed="true". */
+.pp-bottone-icona[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+/* Il pulsante "+" fluttuante in basso a destra. */
+.pp-bottone-fluttuante {
+  position: fixed;
+  right: var(--pp-spazio-5);
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  box-shadow: var(--pp-ombra-sospesa);
+  padding: 0;
+  z-index: 20;
+}
+
+
+/* ---------- 7. CAMPI DEI MODULI ----------
+   <div class="pp-gruppo-campo">
+     <label class="pp-label" for="nome">Nome</label>
+     <input class="pp-campo" id="nome">
+     <p class="pp-aiuto">Testo di aiuto (facoltativo)</p>
+   </div>
+   Per un errore: aggiungi "pp-campo--errore" al campo e aria-invalid="true",
+   e sotto un <p class="pp-messaggio-errore">Scrivi il nome.</p> */
+.pp-gruppo-campo {
+  margin-bottom: var(--pp-spazio-4);
+}
+.pp-label {
+  display: block;
+  margin-bottom: var(--pp-spazio-2);
+  font-weight: 650;
+}
+.pp-campo {
+  width: 100%;
+  min-height: var(--pp-tocco);
+  padding: var(--pp-spazio-3) var(--pp-spazio-4);
+  border: 1.5px solid var(--pp-bordo);
+  border-radius: var(--pp-raggio-s);
+  background: var(--pp-superficie);
+  color: var(--pp-testo);
+  font: inherit;               /* almeno 16px: l'iPhone non fa lo zoom */
+  transition: border-color var(--pp-veloce), box-shadow var(--pp-veloce);
+}
+.pp-campo::placeholder {
+  color: var(--pp-testo-tenue);
+  opacity: 0.8;
+}
+.pp-campo:focus {
+  outline: none;
+  border-color: var(--pp-colore-primario);
+  box-shadow: 0 0 0 4px var(--pp-primario-tenue);
+}
+.pp-campo:disabled {
+  background: var(--pp-superficie-tenue);
+  color: var(--pp-testo-tenue);
+}
+textarea.pp-campo {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Il campo sbagliato: bordo rosso, sfondo rosato e un piccolo "scossone". */
+.pp-campo--errore,
+.pp-campo[aria-invalid="true"] {
+  border-color: var(--pp-errore);
+  background: var(--pp-errore-tenue);
+  animation: pp-scuoti 0.35s ease-in-out;
+}
+.pp-campo--errore:focus,
+.pp-campo[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 4px var(--pp-errore-tenue);
+}
+@keyframes pp-scuoti {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.pp-aiuto {
+  margin: var(--pp-spazio-1) 0 0;
+  font-size: 14px;
+  color: var(--pp-testo-tenue);
+}
+/* Il messaggio d'errore VICINO al campo, con un pallino "!" (non solo il colore). */
+.pp-messaggio-errore {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-spazio-2);
+  margin: var(--pp-spazio-2) 0 0;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--pp-errore);
+}
+.pp-messaggio-errore::before {
+  content: "!";
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--pp-errore);
+  color: var(--pp-superficie);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Casella da spuntare e interruttore: usano il colore primario. */
+.pp-casella {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-spazio-3);
+  min-height: var(--pp-tocco);
+  cursor: pointer;
+}
+.pp-casella input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--pp-colore-primario);
+}
+
+/* L'interruttore (on/off): <label class="pp-interruttore"><input type="checkbox"><span></span> Testo</label> */
+.pp-interruttore {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-spazio-3);
+  min-height: var(--pp-tocco);
+  cursor: pointer;
+}
+.pp-interruttore input {
+  position: absolute;
+  opacity: 0;
+}
+.pp-interruttore span {
+  position: relative;
+  flex-shrink: 0;
+  width: 50px;
+  height: 30px;
+  border-radius: var(--pp-raggio-pillola);
+  background: var(--pp-bordo);
+  transition: background var(--pp-normale);
+}
+.pp-interruttore span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--pp-bianco);
+  box-shadow: var(--pp-ombra-lieve);
+  transition: transform var(--pp-normale);
+}
+.pp-interruttore input:checked + span {
+  background: var(--pp-colore-primario);
+}
+.pp-interruttore input:checked + span::after {
+  transform: translateX(20px);
+}
+.pp-interruttore input:focus-visible + span {
+  outline: 3px solid var(--pp-accento);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 8. CHIP E ETICHETTE ----------
+   Chip da scegliere (una sola: radio; più di una: checkbox):
+     <label class="pp-chip"><input type="radio" name="x"><span>Testo</span></label>
+   Etichetta piccola, solo da leggere:
+     <span class="pp-badge">Nuovo</span>   (+ pp-badge--successo / --attenzione / --errore / --rosa) */
+.pp-gruppo-chip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pp-spazio-2);
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.pp-chip {
+  cursor: pointer;
+}
+.pp-chip input {
+  position: absolute;
+  opacity: 0;
+}
+/*
+  Solo lo <span> SUBITO dopo il pallino (input + span) diventa la pastiglia:
+  così dentro puoi mettere altri <span> (es. un testo da tradurre) senza che diventino pastiglie anche loro.
+*/
+.pp-chip input + span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pp-spazio-2);
+  min-height: 44px;
+  padding: 0 var(--pp-spazio-4);
+  border: 1.5px solid var(--pp-bordo);
+  border-radius: var(--pp-raggio-pillola);
+  background: var(--pp-superficie);
+  font-weight: 650;
+  transition: background var(--pp-veloce), border-color var(--pp-veloce), color var(--pp-veloce);
+}
+.pp-chip:hover input + span {
+  border-color: var(--pp-accento);
+}
+.pp-chip input:checked + span {
+  background: var(--pp-colore-primario);
+  border-color: var(--pp-colore-primario);
+  color: var(--pp-su-primario);
+}
+.pp-chip input:focus-visible + span {
+  outline: 3px solid var(--pp-accento);
+  outline-offset: 2px;
+}
+
+.pp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pp-spazio-1);
+  padding: 3px 10px;
+  border-radius: var(--pp-raggio-pillola);
+  background: var(--pp-primario-tenue);
+  color: var(--pp-colore-primario);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pp-badge svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pp-badge--successo { background: var(--pp-successo-tenue); color: var(--pp-successo); }
+.pp-badge--attenzione { background: var(--pp-attenzione-tenue); color: var(--pp-attenzione); }
+.pp-badge--errore { background: var(--pp-errore-tenue); color: var(--pp-errore); }
+.pp-badge--rosa { background: var(--pp-rosa-tenue); color: var(--pp-testo); }
+
+
+/* ---------- 9. CARD ----------
+   <article class="pp-card">…</article>                     → bianca, standard
+   <article class="pp-card pp-card--tenue">…</article>      → sfondo lilla tenue
+   <article class="pp-card pp-card--evidenza">…</article>   → viola pieno (al massimo UNA per schermata)
+   <button class="pp-card pp-card--cliccabile">…</button>   → tutta la card si tocca */
+.pp-card {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--pp-spazio-4);
+  padding: var(--pp-spazio-5);
+  border: 1px solid var(--pp-bordo);
+  border-radius: var(--pp-raggio-l);
+  background: var(--pp-superficie);
+  color: inherit;
+  box-shadow: var(--pp-ombra-lieve);
+  text-align: left;
+  font: inherit;
+}
+.pp-card--tenue {
+  background: var(--pp-primario-tenue);
+  border-color: transparent;
+  box-shadow: none;
+}
+.pp-card--evidenza {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--pp-raggio-xl);
+  background: linear-gradient(135deg, var(--pp-viola-profondo), var(--pp-rosa));
+  color: #FFFFFF;
+  box-shadow: var(--pp-ombra-card);
+}
+.pp-card--evidenza .pp-tenue {
+  color: rgba(255, 255, 255, 0.85);
+}
+.pp-card--cliccabile {
+  cursor: pointer;
+  transition: transform var(--pp-normale), box-shadow var(--pp-normale);
+}
+.pp-card--cliccabile:hover {
+  transform: translateY(-2px);       /* la card si "solleva" un poco */
+  box-shadow: var(--pp-ombra-card);
+}
+.pp-card--cliccabile:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Una griglia di card: una colonna sul telefono, due o tre quando c'è spazio. */
+.pp-griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--pp-spazio-4);
+}
+.pp-griglia > .pp-card {
+  margin-bottom: 0;
+}
+
+/* Lo stato "vuoto": quando non c'è ancora niente (con la mascotte, se l'app ne ha una). */
+.pp-vuoto {
+  padding: var(--pp-spazio-8) var(--pp-spazio-5);
+  text-align: center;
+  color: var(--pp-testo-tenue);
+}
+
+
+/* ---------- 10. MENU IN BASSO (telefono) ----------
+   <nav class="pp-menu-basso">
+     <button aria-current="page"><svg…/><span>Oggi</span></button>
+     <button><svg…/><span>Altro</span></button>
+   </nav> */
+.pp-menu-basso {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: space-around;
+  padding: var(--pp-spazio-2) var(--pp-spazio-2) calc(var(--pp-spazio-2) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--pp-bordo);
+  background: var(--pp-superficie);
+}
+.pp-menu-basso button,
+.pp-menu-basso a {
+  flex: 1;
+  max-width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: var(--pp-spazio-1);
+  border: none;
+  background: none;
+  color: var(--pp-testo-tenue);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pp-menu-basso svg {
+  width: 44px;
+  height: 30px;
+  padding: 4px 11px;
+  border-radius: var(--pp-raggio-pillola);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: background var(--pp-veloce);
+}
+/* La voce attiva: colore primario e "pillola" tenue dietro l'icona. */
+.pp-menu-basso [aria-current="page"] {
+  color: var(--pp-colore-primario);
+}
+.pp-menu-basso [aria-current="page"] svg {
+  background: var(--pp-primario-tenue);
+}
+
+
+/* ---------- 11. FINESTRA (DIALOGO) E AVVISO ----------
+   Finestra: usa l'elemento <dialog class="pp-finestra"> e in JavaScript .showModal() / .close().
+   Avviso in basso: <div class="pp-avviso" role="status">Salvato!</div> + classe pp-visibile. */
+.pp-finestra {
+  width: min(92vw, 400px);
+  padding: var(--pp-spazio-6);
+  border: none;
+  border-radius: var(--pp-raggio-xl);
+  background: var(--pp-superficie);
+  color: var(--pp-testo);
+  box-shadow: var(--pp-ombra-sospesa);
+}
+.pp-finestra::backdrop {
+  background: rgba(23, 20, 38, 0.45);
+  backdrop-filter: blur(3px);
+}
+.pp-finestra[open] {
+  animation: pp-compari var(--pp-normale) ease-out;
+}
+.pp-finestra-pulsanti {
+  display: flex;
+  gap: var(--pp-spazio-3);
+  margin-top: var(--pp-spazio-5);
+}
+.pp-finestra-pulsanti .pp-bottone {
+  flex: 1;
+}
+@keyframes pp-compari {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+}
+
+.pp-avviso {
+  position: fixed;
+  left: 50%;
+  bottom: calc(90px + env(safe-area-inset-bottom));
+  z-index: 30;
+  max-width: min(92vw, 420px);
+  padding: var(--pp-spazio-3) var(--pp-spazio-5);
+  border-radius: var(--pp-raggio-pillola);
+  background: var(--pp-testo);           /* scuro nel tema chiaro, chiaro nel tema scuro */
+  color: var(--pp-sfondo);
+  font-weight: 650;
+  box-shadow: var(--pp-ombra-sospesa);
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+  transition: opacity var(--pp-normale), transform var(--pp-normale);
+}
+.pp-avviso.pp-visibile {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+/* Il pulsante luna/sole per il tema (lo fa funzionare playful-pop.js). */
+.pp-cambia-tema .pp-sole { display: none; }
+:root[data-tema="scuro"] .pp-cambia-tema .pp-sole { display: block; }
+:root[data-tema="scuro"] .pp-cambia-tema .pp-luna { display: none; }
+
+
+/* ---------- 12. DECORAZIONI ----------
+   Da usare POCO: nelle intestazioni, nelle card in evidenza, negli stati vuoti.
+   Mai dietro a testi importanti e mai al posto delle icone. */
+
+/* Una sfera "3D" morbida, fatta solo con il CSS. Cambia colore con --pp-colore-sfera. */
+.pp-sfera {
+  --pp-colore-sfera: var(--pp-viola);
+  display: inline-block;
+  width: 80px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.75), transparent 38%),
+    radial-gradient(circle at 70% 75%, rgba(23, 20, 38, 0.25), transparent 55%),
+    var(--pp-colore-sfera);
+  box-shadow: 0 14px 22px -10px rgba(23, 20, 38, 0.35);   /* l'ombra "a terra" */
+}
+.pp-sfera--corallo { --pp-colore-sfera: var(--pp-corallo); }
+.pp-sfera--sole { --pp-colore-sfera: var(--pp-sole); }
+.pp-sfera--turchese { --pp-colore-sfera: var(--pp-turchese); }
+.pp-sfera--rosa { --pp-colore-sfera: var(--pp-rosa); }
+
+/* Una "capsula" 3D, stessa idea. */
+.pp-capsula {
+  --pp-colore-sfera: var(--pp-turchese);
+  display: inline-block;
+  width: 110px;
+  height: 46px;
+  border-radius: var(--pp-raggio-pillola);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 45%, rgba(23, 20, 38, 0.2)),
+    var(--pp-colore-sfera);
+  box-shadow: 0 14px 20px -10px rgba(23, 20, 38, 0.35);
+}
+
+/* Un brillantino a 4 punte (★ stilizzata) da mettere vicino ai titoli. */
+.pp-brillantino {
+  display: inline-block;
+  width: 22px;
+  aspect-ratio: 1;
+  background: var(--pp-sole);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+/* Una grana leggerissima, da aggiungere a una card in evidenza o a un banner. */
+.pp-grana {
+  position: relative;
+  isolation: isolate;
+}
+.pp-grana::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0.18;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.6'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+
+/* ---------- 12 bis. SEGNI A MANO, TEXTURE E FUMETTO ----------
+   Il carattere "da sketchbook e da fumetto" di Playful Pop.
+   Sono DECORAZIONI: usale poco (1-3 segni per schermata), mai dentro pulsanti,
+   campi o menu, mai sopra testi da leggere. Le icone dell'interfaccia restano pulite.
+   Le regole complete sono nel documento, sezione "8 bis". */
+
+/* I SEGNI
+   <span class="pp-segno pp-segno--stella" aria-hidden="true"></span>
+   Tipi: stella, fiore, freccia, raggi, scarabocchio, semicerchi, onda, puntini.
+   Colore: ognuno ha il suo, ma puoi cambiarlo con pp-tinta-viola / -rosa / -corallo /
+   -sole / -turchese / -ink / -tenue. Misura: cambia "width" (es. style="width:80px").
+   Come funziona: il disegno è una "maschera" (una sagoma) e il colore è lo sfondo. */
+.pp-segno {
+  --pp-colore-segno: var(--pp-viola);
+  display: inline-block;
+  flex-shrink: 0;
+  width: 56px;
+  aspect-ratio: 1;
+  background: var(--pp-colore-segno);
+  -webkit-mask: var(--pp-disegno) center / contain no-repeat;
+  mask: var(--pp-disegno) center / contain no-repeat;
+  pointer-events: none;      /* non "ruba" i tocchi alle cose sotto */
+  vertical-align: middle;
+}
+.pp-segno--stella       { --pp-disegno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 112 112'%3E%3Cpath d='M50 4L57.7 31.5L82.5 17.5L68.5 42.3L96 50L68.5 57.7L82.5 82.5L57.7 68.5L50 96L42.3 68.5L17.5 82.5L31.5 57.7L4 50L31.5 42.3L17.5 17.5L42.3 31.5Z' fill='black' fill-opacity='.42' stroke='black' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.pp-segno--fiore        { --pp-disegno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 124 124'%3E%3Cpath d='M50 22A18 18 0 1 1 76.6 41.3A18 18 0 1 1 66.5 72.7A18 18 0 1 1 33.5 72.7A18 18 0 1 1 23.4 41.3A18 18 0 1 1 50 22Z' fill='none' stroke='black' stroke-width='6.5' stroke-linejoin='round'/%3E%3C/svg%3E"); --pp-colore-segno: var(--pp-rosa); }
+.pp-segno--freccia      { --pp-disegno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M86 10C62 13 43 27 53 44C61 57 81 47 71 36C59 25 38 43 24 84'/%3E%3Cpath d='M11 69L23 87L39 76'/%3E%3C/svg%3E"); --pp-colore-segno: var(--pp-testo); }
+.pp-segno--raggi        { --pp-disegno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M50 46V12M31 51L18 26M69 51L82 26M21 68L5 58M79 68L95 58'/%3E%3C/svg%3E"); --pp-colore-segno: var(--pp-sole); }
+.pp-segno--scarabocchio { --pp-disegno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 84L25 22L33 82L53 18L61 80L81 15L93 64'/%3E%3C/svg%3E"); --pp-colore-segno: var(--pp-viola); }
+.pp-segno--semicerchi   { --pp-disegno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M12 8H88A38 38 0 0 1 12 8Z M12 94A38 38 0 0 1 88 94Z' fill='black'/%3E%3C/svg%3E"); --pp-colore-segno: var(--pp-viola-profondo); }
+.pp-segno--onda         { --pp-disegno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M5 52C15 26 28 26 36 50S58 76 66 50S86 24 95 48'/%3E%3C/svg%3E"); --pp-colore-segno: var(--pp-lavanda-tenue); }
+.pp-segno--puntini      { --pp-disegno: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='black'%3E%3Ccircle cx='90' cy='6.5' r='3.2'/%3E%3Ccircle cx='92' cy='21.5' r='3.7'/%3E%3Ccircle cx='76' cy='22.5' r='4.2'/%3E%3Ccircle cx='94' cy='36.5' r='4.2'/%3E%3Ccircle cx='78' cy='37.5' r='3.2'/%3E%3Ccircle cx='62' cy='34.5' r='3.7'/%3E%3Ccircle cx='91' cy='51.5' r='3.2'/%3E%3Ccircle cx='80' cy='48.5' r='3.7'/%3E%3Ccircle cx='64' cy='49.5' r='4.2'/%3E%3Ccircle cx='48' cy='50.5' r='3.2'/%3E%3Ccircle cx='93' cy='62.5' r='3.7'/%3E%3Ccircle cx='77' cy='63.5' r='4.2'/%3E%3Ccircle cx='66' cy='64.5' r='3.2'/%3E%3Ccircle cx='50' cy='65.5' r='3.7'/%3E%3Ccircle cx='34' cy='62.5' r='4.2'/%3E%3Ccircle cx='90' cy='77.5' r='4.2'/%3E%3Ccircle cx='79' cy='78.5' r='3.2'/%3E%3Ccircle cx='63' cy='79.5' r='3.7'/%3E%3Ccircle cx='52' cy='76.5' r='4.2'/%3E%3Ccircle cx='36' cy='77.5' r='3.2'/%3E%3Ccircle cx='20' cy='78.5' r='3.7'/%3E%3Ccircle cx='92' cy='92.5' r='3.2'/%3E%3Ccircle cx='76' cy='93.5' r='3.7'/%3E%3Ccircle cx='65' cy='90.5' r='4.2'/%3E%3Ccircle cx='49' cy='91.5' r='3.2'/%3E%3Ccircle cx='38' cy='92.5' r='3.7'/%3E%3Ccircle cx='22' cy='93.5' r='4.2'/%3E%3Ccircle cx='6' cy='90.5' r='3.2'/%3E%3C/svg%3E"); --pp-colore-segno: var(--pp-testo); }
+
+/* I colori a scelta (valgono per i segni e per il retino). */
+.pp-tinta-viola    { --pp-colore-segno: var(--pp-viola); }
+.pp-tinta-rosa     { --pp-colore-segno: var(--pp-rosa); }
+.pp-tinta-corallo  { --pp-colore-segno: var(--pp-corallo); }
+.pp-tinta-sole     { --pp-colore-segno: var(--pp-sole); }
+.pp-tinta-turchese { --pp-colore-segno: var(--pp-turchese); }
+.pp-tinta-ink      { --pp-colore-segno: var(--pp-testo); }
+.pp-tinta-tenue    { --pp-colore-segno: var(--pp-lavanda-tenue); }
+
+/* Una leggera rotazione: sembrano disegnati a mano, non "appoggiati". */
+.pp-ruota-sx { transform: rotate(-12deg); }
+.pp-ruota-dx { transform: rotate(10deg); }
+
+/* Per mettere un segno sul bordo di una card o vicino a un titolo:
+   il contenitore ha pp-con-segni, il segno ha pp-segno--fluttua e una posizione (top/left...). */
+.pp-con-segni {
+  position: relative;
+}
+.pp-segno--fluttua {
+  position: absolute;
+  z-index: 1;
+}
+
+/* LA SOTTOLINEATURA A MANO sotto una parola importante di un titolo:
+   <h1>Le tue <span class="pp-sottolinea">medicine</span></h1> */
+.pp-sottolinea {
+  position: relative;
+  isolation: isolate;        /* così la linea va dietro alle lettere ma resta sopra lo sfondo della card */
+  white-space: nowrap;
+}
+.pp-sottolinea::after {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -0.18em;
+  height: 0.32em;
+  background: var(--pp-colore-segno, var(--pp-sole));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M4 13C40 5 82 4 122 9S178 15 196 6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none' fill='none' stroke='black' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M4 13C40 5 82 4 122 9S178 15 196 6'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  z-index: -1;               /* sta dietro alle lettere */
+}
+
+/* LE TEXTURE COME VARIABILI: da usare anche sui DISEGNI dell'app (pillole, oggetti, personaggi),
+   non solo sulle card. Si mettono come primo strato di background-image:
+     background-image: var(--pp-img-grana-scura), linear-gradient(...);
+   Il retino invece è un motivo di puntini: background-image: var(--pp-img-retino) + background-size. */
+:root {
+  --pp-img-grana-scura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0 0.15 1.5 0 0 0 -0.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --pp-img-grana-chiara: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 1.5 0 0 -0.74'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --pp-img-retino: radial-gradient(circle, rgba(23, 20, 38, 0.32) 0 1.1px, transparent 1.5px);
+}
+/* LE TEXTURE: da mettere su card in evidenza, banner, riquadri decorativi.
+   Il testo sopra deve leggersi bene: bianco sulla grana viola, Ink sul tramonto. */
+
+/* Grana viola: un viola sfumato con puntini chiari e scuri (come una stampa). */
+.pp-texture-viola {
+  background-color: var(--pp-viola);
+  background-image:
+    var(--pp-img-grana-scura),
+    var(--pp-img-grana-chiara),
+    linear-gradient(160deg, var(--pp-viola) 0%, var(--pp-viola-profondo) 100%);
+  color: #FFFFFF;
+}
+
+/* Tramonto: giallo → corallo → rosa, con onde morbide e grana. */
+.pp-texture-tramonto {
+  background-color: var(--pp-corallo);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 1.5 0 0 -0.74'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    repeating-radial-gradient(circle at 100% 110%, rgba(255, 255, 255, 0.16) 0 2px, transparent 3px 30px),
+    radial-gradient(circle at 15% 15%, var(--pp-sole) 0%, transparent 55%),
+    radial-gradient(circle at 90% 85%, var(--pp-rosa) 0%, transparent 60%),
+    linear-gradient(135deg, var(--pp-sole), var(--pp-corallo) 55%, var(--pp-rosa));
+  color: var(--pp-ink);
+}
+
+/* IL RETINO DEI FUMETTI: puntini regolari che sfumano.
+   <div class="pp-card pp-retino">…</div>              → sfuma dall'angolo in basso a destra
+   + pp-retino--angolo  → solo nell'angolo in alto a destra
+   + pp-retino--pieno   → puntini ovunque (solo su riquadri senza testo!)
+   Colore dei puntini: pp-tinta-... (di base Ink). */
+.pp-retino {
+  position: relative;
+  isolation: isolate;        /* il retino resta dietro al contenuto, ma davanti allo sfondo */
+}
+.pp-retino::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--pp-colore-segno, var(--pp-testo)) 0 1.7px, transparent 2.2px);
+  background-size: 11px 11px;
+  opacity: 0.55;
+  /* Parte dall'angolo in basso a destra e sfuma: così non finisce sotto al titolo (che sta in alto a sinistra). */
+  -webkit-mask-image: linear-gradient(315deg, black 0%, transparent 48%);
+  mask-image: linear-gradient(315deg, black 0%, transparent 48%);
+}
+.pp-retino--angolo::before {
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, black 0%, transparent 45%);
+  mask-image: radial-gradient(circle at 100% 0%, black 0%, transparent 45%);
+}
+.pp-retino--pieno::before {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* LE FORME DI RETINO: figure geometriche fatte di puntini, "appoggiate" sopra le card,
+   che possono uscire dai bordi come ritagli incollati. Usale RARAMENTE: una per schermata
+   al massimo, in un'intestazione, una card in evidenza o uno stato vuoto.
+   <div class="pp-card pp-con-segni">
+     <span class="pp-forma-retino pp-forma-retino--cerchio pp-fluttua" style="right:-24px; top:-20px" aria-hidden="true"></span>
+     …
+   </div>
+   Forme: --cerchio, --quadrato (ruotato), --semicerchio. Colore: pp-tinta-... (di base viola).
+   Misura: cambia "width". */
+.pp-forma-retino {
+  display: block;
+  width: 90px;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--pp-colore-segno, var(--pp-viola)) 0 2.2px, transparent 2.7px);   /* viola se non scegli una pp-tinta-... */
+  background-size: 10px 10px;
+  /* I puntini sfumano verso un lato: sembra un retino stampato, non un blocco pieno. */
+  -webkit-mask-image: linear-gradient(200deg, black 25%, rgba(0, 0, 0, 0.25) 100%);
+  mask-image: linear-gradient(200deg, black 25%, rgba(0, 0, 0, 0.25) 100%);
+}
+.pp-forma-retino--cerchio {
+  border-radius: 50%;
+}
+.pp-forma-retino--quadrato {
+  border-radius: 14px;
+  transform: rotate(14deg);
+}
+.pp-forma-retino--semicerchio {
+  aspect-ratio: 2 / 1;
+  border-radius: 999px 999px 0 0;
+}
+/* La forma esce dai bordi: il contenitore deve avere pp-con-segni, la forma pp-fluttua.
+   (Stesso sistema dei segni: pp-fluttua e pp-segno--fluttua fanno la stessa cosa.) */
+.pp-fluttua {
+  position: absolute;
+  z-index: 1;
+}
+
+/* IL FUMETTO: per le frasi della mascotte, i consigli, i messaggi simpatici.
+   (Non per errori o istruzioni importanti.)
+   <p class="pp-fumetto">Brava! Tutto fatto per oggi!</p> */
+.pp-fumetto {
+  --pp-bordo-fumetto: var(--pp-ink);
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0 18px;
+  padding: var(--pp-spazio-3) var(--pp-spazio-4);
+  border: 2.5px solid var(--pp-bordo-fumetto);
+  border-radius: var(--pp-raggio-l);
+  background: var(--pp-superficie);
+  color: var(--pp-testo);
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--pp-bordo-fumetto);   /* l'ombra "netta" dei fumetti */
+}
+/* La codina del fumetto: un quadratino ruotato con due bordi. */
+.pp-fumetto::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  bottom: -10px;
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  border-right: 2.5px solid var(--pp-bordo-fumetto);
+  border-bottom: 2.5px solid var(--pp-bordo-fumetto);
+  transform: rotate(45deg) skew(8deg, 8deg);
+}
+:root[data-tema="scuro"] .pp-fumetto {
+  --pp-bordo-fumetto: var(--pp-viola);
+}
+
+/* ---------- 12 ter. FASCIA, STATI A COLORI PIENI, ICONE NEI CERCHIETTI ----------
+   Tre componenti nati nell'app Medicine, utili in ogni app con liste e progressi. */
+
+/* A) LA FASCIA: un riquadro con texture, titolo, un'etichetta bianca e la barra di avanzamento.
+   <div class="pp-fascia pp-texture-viola">
+     <div class="pp-fascia-testa"><h3>Le dosi di oggi</h3><span class="pp-fascia-etichetta">2 di 4</span></div>
+     <div class="pp-progresso"><div class="pp-progresso-pieno" style="width:50%"></div></div>
+   </div>
+   Quando l'obiettivo è raggiunto: pp-texture-tramonto + pp-fascia--completa (scritte Ink). */
+.pp-fascia {
+  padding: var(--pp-spazio-m, 16px);
+  border-radius: var(--pp-raggio-l);
+  color: #FFFFFF;
+}
+.pp-fascia-testa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.pp-fascia-testa h3 {
+  flex: 1;
+  margin: 0;
+  color: inherit;
+}
+.pp-fascia-etichetta {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--pp-viola-profondo);
+  font-size: 0.8em;
+  font-weight: 700;
+}
+.pp-progresso {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+}
+.pp-progresso-pieno {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--pp-sole);        /* giallo sole: si vede bene sul viola */
+  transition: width 0.4s ease;
+}
+.pp-fascia--completa {
+  color: var(--pp-ink);
+}
+.pp-fascia--completa .pp-fascia-etichetta {
+  color: var(--pp-ink);
+}
+.pp-fascia--completa .pp-progresso {
+  background: rgba(255, 255, 255, 0.45);
+}
+.pp-fascia--completa .pp-progresso-pieno {
+  background: var(--pp-ink);
+}
+
+/* B) GLI STATI A COLORI PIENI: turchese = fatto, corallo = in ritardo / da sistemare.
+   Righe chiare del colore, con etichette PIENE e scritta Ink sopra (si legge bene).
+   <div class="pp-riga pp-riga--fatto">… <span class="pp-chip-stato pp-chip-stato--fatto">08:00</span> …</div>
+   Nel tema scuro le righe restano quasi neutre (un arancio scuro diventerebbe "marrone spento"):
+   il colore lo danno bordo, alone ed etichette. */
+:root {
+  --pp-stato-fatto: var(--pp-turchese);
+  --pp-stato-ritardo: var(--pp-corallo);
+  --pp-riga-fatto: var(--pp-turchese-tenue);
+  --pp-riga-ritardo: #FFEDE7;
+}
+:root[data-tema="scuro"] {
+  --pp-stato-fatto: #4FDCCF;
+  --pp-stato-ritardo: #FF8466;
+  --pp-riga-fatto: color-mix(in srgb, #4FDCCF 15%, var(--pp-superficie));
+  --pp-riga-ritardo: color-mix(in srgb, #FF8466 8%, var(--pp-superficie));
+}
+.pp-riga {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1.5px solid var(--pp-bordo);
+  border-radius: var(--pp-raggio-m);
+  background: var(--pp-superficie);
+  color: var(--pp-testo);
+}
+.pp-riga--fatto {
+  background: var(--pp-riga-fatto);
+  border-color: var(--pp-stato-fatto);
+}
+.pp-riga--ritardo {
+  background: var(--pp-riga-ritardo);
+  border-color: var(--pp-stato-ritardo);
+}
+:root[data-tema="scuro"] .pp-riga--ritardo {
+  border-width: 2px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #FF8466 18%, transparent);
+}
+.pp-chip-stato {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--pp-superficie-tenue);
+  color: var(--pp-testo);
+  font-size: 0.85em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pp-chip-stato--fatto   { background: var(--pp-stato-fatto); color: var(--pp-ink); }
+.pp-chip-stato--ritardo { background: var(--pp-stato-ritardo); color: var(--pp-ink); }
+/* Il cerchio da spuntare: anello viola; fatto = cerchio turchese pieno con la spunta Ink. */
+.pp-spunta {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  margin-left: auto;
+  border: 2.5px solid var(--pp-colore-primario);
+  border-radius: 50%;
+  color: var(--pp-ink);
+}
+.pp-spunta svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.pp-riga--fatto .pp-spunta {
+  background: var(--pp-stato-fatto);
+  border-color: var(--pp-stato-fatto);
+}
+.pp-riga--fatto .pp-spunta svg {
+  opacity: 1;
+}
+.pp-riga--ritardo .pp-spunta {
+  border-color: var(--pp-stato-ritardo);
+}
+
+/* C) ICONE NEI CERCHIETTI: per titoletti e liste (non sono pulsanti).
+   <span class="pp-icona-tonda pp-icona-tonda--sole"><svg …/></span> Mattina */
+.pp-icona-tonda {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--pp-superficie-tenue);
+  color: var(--pp-ink);
+  vertical-align: middle;
+}
+.pp-icona-tonda svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pp-icona-tonda--sole     { background: var(--pp-sole); }
+.pp-icona-tonda--rosa     { background: var(--pp-rosa); }
+.pp-icona-tonda--viola    { background: var(--pp-viola); }
+.pp-icona-tonda--turchese { background: var(--pp-turchese); }
+.pp-icona-tonda--corallo  { background: var(--pp-corallo); }
+.pp-icona-tonda--ink      { background: var(--pp-ink); color: var(--pp-crema); }
+:root[data-tema="scuro"] .pp-icona-tonda--ink {
+  background: var(--pp-crema);
+  color: var(--pp-ink);
+}
+
+
+/* ---------- 13. UTILITÀ ---------- */
+
+/* Testo nascosto agli occhi ma letto dai lettori vocali (es. il nome di un pulsante con solo icona). */
+.pp-solo-lettori {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Mette le cose in fila (orizzontale) con uno spazio tra loro; vanno a capo se non c'è posto. */
+.pp-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pp-spazio-3);
+}
+/* Mette le cose una sotto l'altra con uno spazio tra loro. */
+.pp-pila {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pp-spazio-3);
+}
+.pp-spingi-destra {
+  margin-left: auto;
+}
+
+
+/* ---------- 14. MENO MOVIMENTO ----------
+   Se nel telefono hai chiesto "riduci movimento", spegniamo animazioni e transizioni. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

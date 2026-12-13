@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<!--
+  data-chiave-tema: il nome con cui playful-pop.js ricorda il tema (chiaro/scuro) di QUESTA app,
+  così non si mescola con quello di Medicine.
+-->
+<!-- data-vista: la pagina aperta (agenda / prenotare / passati). Serve a style.css per sfondo e colori. -->
+<html lang="it" data-chiave-tema="appuntamenti-tema" data-vista="agenda">
+
+<head>
+  <!-- Codifica dei caratteri (lettere accentate) e larghezza giusta sui telefoni. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>I miei appuntamenti</title>
+
+  <!-- Per installare l'app sul telefono (come Medicine): carta d'identità, icone e colori. -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icona-192.png">
+  <!-- L'iPhone vuole un'icona senza trasparenze (gli angoli li arrotonda lui): per lui c'è icona-apple.png. -->
+  <link rel="apple-touch-icon" href="icona-apple.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Appuntamenti">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <!--
+    La grafica: prima il design system Playful Pop (uguale in tutte le app),
+    poi style.css con le regole SOLO di questa app.
+  -->
+  <link rel="stylesheet" href="playful-pop.css">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Il tema scuro va scelto SUBITO, prima che la pagina compaia: niente "lampo" bianco. -->
+  <script>
+    try {
+      var temaSalvato = localStorage.getItem("appuntamenti-tema");
+      var telefonoScuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (temaSalvato === "scuro" || (temaSalvato === null && telefonoScuro)) {
+        document.documentElement.dataset.tema = "scuro";
+      }
+    } catch (errore) {}
+  </script>
+</head>
+
+<body>
+
+  <!--
+    ===== LO SFONDO DELL'INTESTAZIONE =====
+    Sta DIETRO la barra in alto e il titolo. È solo decorazione (aria-hidden).
+    Ogni pagina ha il SUO disegno, ispirato alla sua icona del menu in basso:
+      - Agenda: onda turchese, macchie gialle e stelline (il calendario, le cose in arrivo);
+      - Da prenotare: la cartellina con le righe da spuntare, in corallo e rosa;
+      - Passati: le scatole dell'archivio impilate e un orologio, in lilla e viola.
+    Si vede solo il gruppo (<g>) della pagina aperta: lo decide style.css
+    guardando data-vista sull'<html> (lo cambia il JavaScript quando cambi pagina).
+  -->
+  <div class="cielo" aria-hidden="true">
+    <svg viewBox="0 0 400 300" focusable="false">
+      <defs>
+        <!-- La grana: tanti puntini finissimi SOLO dentro le forme (come una stampa su carta). -->
+        <filter id="grana-cielo">
+          <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="rumore"/>
+          <feColorMatrix in="rumore" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.75" result="puntini"/>
+          <feComposite in="puntini" in2="SourceGraphic" operator="in" result="puntini-dentro"/>
+          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="puntini-dentro"/></feMerge>
+        </filter>
+        <!-- La grana per il tema scuro: puntini più radi e molto più trasparenti (sul buio basta poco). -->
+        <filter id="grana-scura">
+          <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="rumore"/>
+          <feColorMatrix in="rumore" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 -0.38" result="puntini"/>
+          <feComposite in="puntini" in2="SourceGraphic" operator="in" result="puntini-dentro"/>
+          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="puntini-dentro"/></feMerge>
+        </filter>
+      </defs>
+      <!-- ===== AGENDA ===== -->
+      <g class="cielo-scena cielo-agenda">
+        <!-- La macchia gialla grande, in basso a destra (sta sotto l'onda). -->
+        <path class="cielo-sole" filter="url(#grana-cielo)" d="M280 300 C290 262 320 240 360 236 C380 234 392 228 400 222 V300 Z"/>
+        <!-- L'onda turchese che scende da in alto a destra. -->
+        <path class="cielo-onda" filter="url(#grana-cielo)" d="M252 0 H400 V200 C385 215 360 222 335 205 C305 185 300 150 270 140 C240 130 225 160 200 150 C178 141 190 110 215 90 C240 70 246 30 252 0 Z"/>
+        <!-- La riga bianca ondulata sul bordo dell'onda. -->
+        <path class="cielo-riga" d="M400 208 C385 223 360 230 335 213 C305 193 300 158 270 148 C240 138 225 168 198 158"/>
+        <!-- La macchia gialla piccola, a sinistra. -->
+        <path class="cielo-sole" filter="url(#grana-cielo)" d="M0 200 C24 202 46 214 70 232 C48 244 24 244 0 250 Z"/>
+        <!-- Le due stelline (forme a 4 punte). -->
+        <path class="cielo-stella" d="M222 14 Q225 29 240 32 Q225 35 222 50 Q219 35 204 32 Q219 29 222 14 Z"/>
+        <path class="cielo-stella" d="M200 46 Q202 55 211 57 Q202 59 200 68 Q198 59 189 57 Q198 55 200 46 Z"/>
+      </g>
+
+      <!-- ===== DA PRENOTARE: la cartellina con le cose da spuntare ===== -->
+      <g class="cielo-scena cielo-prenotare">
+        <!-- Una macchia rosa morbida, in basso a destra. -->
+        <path class="pre-fondo" filter="url(#grana-cielo)" d="M232 300 C236 250 270 216 318 212 C356 209 382 196 400 176 V300 Z"/>
+        <!-- La cartellina, un po' inclinata: il foglio, la molletta in alto e tre righe con il cerchietto vuoto
+             (sono le visite ancora da spuntare). -->
+        <g transform="rotate(12 318 100)">
+          <rect class="pre-foglio" filter="url(#grana-cielo)" x="258" y="22" width="122" height="156" rx="20"/>
+          <rect class="pre-molletta" x="292" y="8" width="54" height="26" rx="9"/>
+          <g class="pre-riga">
+            <circle cx="286" cy="70" r="8"/>
+            <path d="M304 70 H356"/>
+            <circle cx="286" cy="106" r="8"/>
+            <path d="M304 106 H346"/>
+            <circle cx="286" cy="142" r="8"/>
+            <path d="M304 142 H352"/>
+          </g>
+        </g>
+        <!-- Una scia di puntini che scende verso sinistra, come un percorso ancora da fare. -->
+        <path class="pre-scia" d="M250 184 C232 204 212 186 192 202"/>
+        <!-- Due crocette "+" (le cose da aggiungere) e un cerchietto. -->
+        <path class="pre-segno" d="M228 52 V72 M218 62 H238"/>
+        <path class="pre-segno pre-segno--piccolo" d="M238 134 V146 M232 140 H244"/>
+        <circle class="pre-anello" cx="214" cy="98" r="6"/>
+      </g>
+
+      <!-- ===== PASSATI: le scatole dell'archivio e l'orologio ===== -->
+      <g class="cielo-scena cielo-passati">
+        <!-- Una macchia lilla morbida, in basso a destra. -->
+        <path class="pas-fondo" filter="url(#grana-cielo)" d="M244 300 C250 254 282 226 326 222 C360 219 384 206 400 190 V300 Z"/>
+        <!-- Le scatole impilate (come l'icona del menu), un po' storte: dietro una più chiara, davanti quella vera. -->
+        <g transform="rotate(-8 320 110)">
+          <rect class="pas-dietro" x="268" y="30" width="128" height="130" rx="16"/>
+          <rect class="pas-scatola" filter="url(#grana-cielo)" x="252" y="74" width="122" height="104" rx="16"/>
+          <rect class="pas-coperchio" filter="url(#grana-cielo)" x="242" y="48" width="142" height="40" rx="12"/>
+          <path class="pas-maniglia" d="M292 118 H334"/>
+        </g>
+        <!-- L'orologio: un cerchio con le lancette (il tempo passato). -->
+        <g class="pas-orologio">
+          <circle cx="214" cy="98" r="17"/>
+          <path d="M214 88 V98 L221 103"/>
+        </g>
+        <!-- Una griglia di puntini, come una pagina di diario. -->
+        <g class="pas-puntini">
+          <circle cx="242" cy="196" r="2.6"/><circle cx="256" cy="196" r="2.6"/><circle cx="270" cy="196" r="2.6"/>
+          <circle cx="242" cy="210" r="2.6"/><circle cx="256" cy="210" r="2.6"/><circle cx="270" cy="210" r="2.6"/>
+          <circle cx="256" cy="224" r="2.6"/><circle cx="270" cy="224" r="2.6"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ===== BARRA IN ALTO: logo, nome dell'app e pulsante luna/sole ===== -->
+  <header class="barra-alta">
+    <!-- Il logo: un calendarietto disegnato in SVG (alt vuoto: accanto c'è già il nome). -->
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <rect x="1" y="1" width="38" height="38" rx="11" fill="#FFD34F"/>
+      <rect x="8" y="10" width="24" height="22" rx="5" fill="#FFFFFF" stroke="#171426" stroke-width="2.2"/>
+      <path d="M8 17h24" stroke="#171426" stroke-width="2.2"/>
+      <path d="M14 7v6M26 7v6" stroke="#171426" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M20 21v7M16.5 24.5h7" stroke="#6E4FD8" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <span class="nome-app" data-testo="nomeApp">I miei appuntamenti</span>
+
+    <!--
+      L'interruttore della lingua (come in Medicine): due pulsantini, IT e EN.
+      aria-pressed="true" indica (anche ai lettori vocali) quale lingua è attiva.
+    -->
+    <div class="cambia-lingua pp-spingi-destra" role="group" aria-label="Lingua" data-etichetta="lingua">
+      <button type="button" id="lingua-it" class="pulsante-lingua" lang="it" aria-pressed="true">IT</button>
+      <button type="button" id="lingua-en" class="pulsante-lingua" lang="en" aria-pressed="false">EN</button>
+    </div>
+
+    <!-- Il pulsante del tema: lo fa funzionare playful-pop.js (mostra la luna nel chiaro, il sole nello scuro). -->
+    <button type="button" class="pp-bottone-icona pp-cambia-tema" aria-label="Passa al tema scuro">
+      <svg class="pp-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg>
+      <svg class="pp-sole" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
+  </header>
+
+  <main class="pp-pagina">
+
+    <!-- =====================================================
+         PAGINA 1 — AGENDA: gli appuntamenti già prenotati che devono ancora arrivare
+         ===================================================== -->
+    <section id="vista-agenda" class="vista">
+      <!--
+        I TESTI: ogni testo fisso ha il suo "nome" (la chiave), così il JavaScript lo traduce
+        quando cambi lingua. data-testo = solo testo; data-html = testo con dentro qualche etichetta
+        (es. la sottolineatura); data-segnaposto = il testo grigio dei campi; data-etichetta = la
+        descrizione per i lettori vocali. Le frasi stanno in app.js, nell'elenco TESTI.
+      -->
+      <h1 class="titolo-vista" data-html="titoloAgenda">La tua <span class="pp-sottolinea">agenda</span></h1>
+
+      <!-- Qui il JavaScript mette gli appuntamenti, divisi per mese. -->
+      <div id="lista-agenda"></div>
+
+      <!-- Quando non c'è niente: un messaggio e un pulsante per aggiungere (la mascotte sta più giù). -->
+      <div id="vuoto-agenda" class="pp-vuoto" hidden>
+        <p data-html="vuotoAgenda"><strong>Nessun appuntamento in arrivo.</strong><br>Aggiungi una visita che hai già prenotato.</p>
+        <button type="button" class="pp-bottone" data-aggiungi="prenotato" data-testo="aggiungiAppuntamento">Aggiungi appuntamento</button>
+      </div>
+
+      <!--
+        IL PROMEMORIA in fondo all'agenda: TUTTE le visite ancora da prenotare,
+        una per riga (quelle in ritardo sono color corallo). Toccandone una vai alla pagina "Da prenotare".
+      -->
+      <section id="promemoria-prenotare" class="promemoria" hidden>
+        <h2 class="titolo-mese" data-testo="ricordatiPrenotare">Ricordati di prenotare</h2>
+        <div id="lista-promemoria" class="pp-pila"></div>
+      </section>
+
+      <!--
+        ===== LA MASCOTTE =====
+        In fondo all'agenda, con il fumetto ACCANTO (come in Medicine).
+        Due strati, uno sopra l'altro:
+          1) lo SFONDO (la macchia colorata e l'ombra per terra), disegnato in SVG: resta fermo;
+          2) il PERSONAGGIO (l'immagine senza sfondo): è l'unico che salta.
+        data-umore (lo sceglie il JavaScript) cambia personaggio e colore della macchia:
+          - "pensierosa" (occhi in su, macchia lilla) se hai visite da prenotare;
+          - "felice" (cuoricino, macchia rosa) se non ne hai.
+        Toccandola salta e dice un'altra frase. aria-live: i lettori vocali leggono la frase nuova.
+      -->
+      <div class="mascotte-box">
+        <button type="button" id="mascotte" class="mascotte" aria-label="Tocca la mascotte per un'altra frase" data-etichetta="toccaMascotte">
+          <span id="scena-mascotte" class="scena" data-umore="felice">
+            <svg class="scena-sfondo" viewBox="0 0 260 240" aria-hidden="true" focusable="false">
+              <path class="scena-macchia" filter="url(#grana-cielo)" d="M20 122 C12 66 58 30 122 26 C188 22 246 58 244 126 C242 186 198 220 130 220 C64 220 28 182 20 122 Z"/>
+              <ellipse class="scena-ombra" cx="128" cy="226" rx="66" ry="7"/>
+            </svg>
+            <img class="scena-figura" src="mascotte-felice.png" alt="" width="258" height="243">
+          </span>
+        </button>
+        <p id="fumetto" class="pp-fumetto fumetto-lato" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGINA 2 — DA PRENOTARE: visite ed esami con la ricetta ma senza data
+         ===================================================== -->
+    <section id="vista-prenotare" class="vista" hidden>
+      <h1 class="titolo-vista" data-html="titoloPrenotare">Da <span class="pp-sottolinea">prenotare</span></h1>
+      <p class="pp-tenue introduzione" data-testo="introPrenotare">Visite ed esami che devi ancora prenotare, con la loro ricetta e la data entro cui farli.</p>
+      <div id="lista-prenotare"></div>
+      <div id="vuoto-prenotare" class="pp-vuoto" hidden>
+        <p data-html="vuotoPrenotare"><strong>Niente da prenotare.</strong><br>Quando il medico ti dà una ricetta, aggiungila qui.</p>
+        <button type="button" class="pp-bottone" data-aggiungi="da-prenotare" data-testo="aggiungiDaPrenotare">Aggiungi da prenotare</button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAGINA 3 — PASSATI: gli appuntamenti già fatti, e i tuoi dati
+         ===================================================== -->
+    <section id="vista-passati" class="vista" hidden>
+      <h1 class="titolo-vista" data-html="titoloPassati"><span class="pp-sottolinea">Passati</span></h1>
+      <p class="pp-tenue introduzione" data-testo="introPassati">Da qui puoi programmare il prossimo controllo di una visita già fatta.</p>
+      <div id="lista-passati"></div>
+      <p id="vuoto-passati" class="pp-vuoto" hidden data-testo="vuotoPassati">Qui compariranno gli appuntamenti già passati.</p>
+
+      <!-- I tuoi dati: salvare e ricaricare una copia (con dentro anche le ricette). -->
+      <section class="pp-card pp-card--tenue sezione-dati">
+        <h2 class="pp-h3" data-testo="tuoiDati">I tuoi dati</h2>
+        <p class="pp-piccolo" data-testo="spiegaDati">Appuntamenti e ricette sono salvati solo su questo telefono. Ogni tanto salvane una copia: così non li perdi se cambi telefono o cancelli i dati del browser.</p>
+        <div class="pp-fila">
+          <button type="button" id="esporta" class="pp-bottone pp-bottone--secondario">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>
+            <span data-testo="salvaCopia">Salva una copia</span>
+          </button>
+          <button type="button" id="importa" class="pp-bottone pp-bottone--secondario">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M5 19h14"/></svg>
+            <span data-testo="caricaCopia">Carica una copia</span>
+          </button>
+        </div>
+        <!-- Il campo per scegliere il file della copia: nascosto, lo "apre" il pulsante qui sopra. -->
+        <input id="file-importa" type="file" accept=".json,application/json" hidden>
+      </section>
+    </section>
+  </main>
+
+  <!-- ===== MENU IN BASSO: tre pagine ===== -->
+  <nav class="pp-menu-basso" aria-label="Menu principale" data-etichetta="menuPrincipale">
+    <button type="button" id="tab-agenda" data-vista="agenda" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <span data-testo="menuAgenda">Agenda</span>
+    </button>
+    <button type="button" id="tab-prenotare" data-vista="prenotare">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><rect x="9" y="3" width="6" height="3.5" rx="1.2"/><path d="M8.5 11h7M8.5 15h5"/></svg>
+      <span data-testo="menuPrenotare">Da prenotare</span>
+      <!-- Il numerino con quante visite restano da prenotare (lo scrive il JavaScript). -->
+      <span id="conta-prenotare" class="conta-tab" hidden></span>
+    </button>
+    <button type="button" id="tab-passati" data-vista="passati">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="5" rx="1.5"/><path d="M5 9.5v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9M10 13.5h4"/></svg>
+      <span data-testo="menuPassati">Passati</span>
+    </button>
+  </nav>
+
+  <!-- Il pulsante "+" fisso: aggiunge un appuntamento da qualsiasi pagina. -->
+  <button type="button" id="pulsante-aggiungi" class="pp-bottone pp-bottone-fluttuante" aria-label="Aggiungi appuntamento" data-etichetta="aggiungiAppuntamento">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <!-- =====================================================
+       FINESTRA DEL MODULO: aggiungere o modificare un appuntamento
+       <dialog> è una finestra "vera" del browser: si apre con showModal() e si chiude con close().
+       ===================================================== -->
+  <dialog id="finestra-modulo" class="pp-finestra finestra-modulo" aria-labelledby="titolo-modulo">
+    <!-- novalidate: i controlli li fa il JavaScript, con messaggi più chiari. -->
+    <form id="modulo" novalidate>
+      <div class="testa-modulo">
+        <h2 id="titolo-modulo" class="pp-h3">Nuovo appuntamento</h2>
+        <button type="button" id="chiudi-modulo" class="pp-bottone-icona" aria-label="Chiudi" data-etichetta="chiudi">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+        </button>
+      </div>
+
+      <!-- Già prenotato o ancora da prenotare? Cambia quali campi si vedono. -->
+      <fieldset class="pp-gruppo-chip scelta-stato">
+        <legend class="pp-solo-lettori" data-testo="giaPrenotatoDomanda">È già prenotato?</legend>
+        <label class="pp-chip"><input type="radio" name="stato" value="prenotato" checked><span>
+          <svg class="pp-icona" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <span data-testo="giaPrenotato">Già prenotato</span></span></label>
+        <label class="pp-chip"><input type="radio" name="stato" value="da-prenotare"><span>
+          <svg class="pp-icona" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><rect x="9" y="3" width="6" height="3.5" rx="1.2"/><path d="M8.5 11h7M8.5 15h5"/></svg>
+          <span data-testo="menuPrenotare">Da prenotare</span></span></label>
+      </fieldset>
+
+      <!--
+        Il tipo di visita, scelto toccando un'icona (cuore = cardiologo, occhio = oculista...).
+        I pulsanti li crea il JavaScript dall'elenco TIPI che sta in app.js.
+        Scegliendone uno, il nome qui sotto si scrive da solo (e puoi sempre cambiarlo).
+      -->
+      <fieldset class="scelta-tipo">
+        <legend class="pp-label" data-html="tipoVisita">Che tipo di visita? <span class="facoltativo">(facoltativo)</span></legend>
+        <div id="griglia-tipi" class="griglia-tipi"></div>
+      </fieldset>
+
+      <div class="pp-gruppo-campo">
+        <label class="pp-label" for="campo-titolo" data-testo="nomeVisita">Nome della visita o dell'esame</label>
+        <!-- list="elenco-titoli": mentre scrivi, propone quelli che hai già usato. -->
+        <input id="campo-titolo" class="pp-campo" type="text" list="elenco-titoli" placeholder="Es. Visita cardiologica, Ecografia…" data-segnaposto="esNomeVisita" autocomplete="off">
+      </div>
+
+      <!-- Solo per gli appuntamenti GIÀ PRENOTATI: giorno e ora. -->
+      <div class="solo-prenotato due-colonne">
+        <div class="pp-gruppo-campo">
+          <label class="pp-label" for="campo-data" data-testo="giorno">Giorno</label>
+          <input id="campo-data" class="pp-campo" type="date">
+        </div>
+        <div class="pp-gruppo-campo">
+          <label class="pp-label" for="campo-ora" data-testo="ora">Ora</label>
+          <input id="campo-ora" class="pp-campo" type="time">
+        </div>
+      </div>
+
+      <div class="pp-gruppo-campo">
+        <label class="pp-label" for="campo-luogo" data-testo="luogo">Ospedale o struttura</label>
+        <input id="campo-luogo" class="pp-campo" type="text" list="elenco-luoghi" placeholder="Es. Ospedale San Paolo" data-segnaposto="esLuogo" autocomplete="off">
+      </div>
+
+      <div class="due-colonne">
+        <div class="pp-gruppo-campo">
+          <label class="pp-label" for="campo-reparto" data-html="reparto">Reparto o ambulatorio <span class="facoltativo">(facoltativo)</span></label>
+          <input id="campo-reparto" class="pp-campo" type="text" placeholder="Es. Ambulatorio 3, piano 2" data-segnaposto="esReparto" autocomplete="off">
+        </div>
+        <div class="pp-gruppo-campo">
+          <label class="pp-label" for="campo-medico" data-html="medico">Medico <span class="facoltativo">(facoltativo)</span></label>
+          <input id="campo-medico" class="pp-campo" type="text" list="elenco-medici" placeholder="Es. Dott.ssa Rossi" data-segnaposto="esMedico" autocomplete="off">
+        </div>
+      </div>
+
+      <!-- Solo per quelli DA PRENOTARE: priorità della ricetta e data entro cui farlo. -->
+      <div class="solo-prenotare">
+        <fieldset class="pp-gruppo-chip scelta-priorita">
+          <legend class="pp-label" data-html="prioritaRicetta">Priorità scritta sulla ricetta <span class="facoltativo">(facoltativa)</span></legend>
+          <label class="pp-chip"><input type="radio" name="priorita" value="" checked><span data-testo="nessuna">Nessuna</span></label>
+          <label class="pp-chip"><input type="radio" name="priorita" value="U"><span>U <small data-testo="ore72">72 ore</small></span></label>
+          <label class="pp-chip"><input type="radio" name="priorita" value="B"><span>B <small data-testo="giorni10">10 giorni</small></span></label>
+          <label class="pp-chip"><input type="radio" name="priorita" value="D"><span>D <small data-testo="giorni30">30 giorni</small></span></label>
+          <label class="pp-chip"><input type="radio" name="priorita" value="P"><span>P <small data-testo="giorni120">120 giorni</small></span></label>
+        </fieldset>
+        <div class="due-colonne">
+          <div class="pp-gruppo-campo">
+            <label class="pp-label" for="campo-data-ricetta" data-testo="dataRicetta">Data della ricetta</label>
+            <input id="campo-data-ricetta" class="pp-campo" type="date">
+          </div>
+          <div class="pp-gruppo-campo">
+            <label class="pp-label" for="campo-entro" data-testo="entroIl">Da fare entro il</label>
+            <input id="campo-entro" class="pp-campo" type="date">
+          </div>
+        </div>
+        <p class="pp-aiuto aiuto-entro" data-testo="aiutoEntro">Se scegli la priorità, la data si calcola da sola (per gli esami con priorità D i giorni sono 60). Per un controllo periodico scrivi tu quando dovresti farlo.</p>
+      </div>
+
+      <div class="pp-gruppo-campo">
+        <label class="pp-label" for="campo-nre" data-html="nre">Codice della ricetta (NRE) <span class="facoltativo">(facoltativo)</span></label>
+        <!-- inputmode="text": il codice NRE ha lettere e numeri. -->
+        <input id="campo-nre" class="pp-campo" type="text" placeholder="Es. 1200A1234567890" autocomplete="off" spellcheck="false">
+      </div>
+
+      <!-- La ricetta: una o più foto o PDF. Il campo vero è nascosto, lo apre il pulsante. -->
+      <div class="pp-gruppo-campo">
+        <span class="pp-label" data-testo="ricettaDocumenti">Ricetta e documenti</span>
+        <div id="allegati-modulo" class="allegati"></div>
+        <button type="button" id="aggiungi-file" class="pp-bottone pp-bottone--secondario">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5l-7.8 7.8a4.8 4.8 0 0 1-6.8-6.8l8.1-8.1a3.2 3.2 0 0 1 4.5 4.5l-8 8a1.6 1.6 0 0 1-2.3-2.3l7.4-7.4"/></svg>
+          <span data-testo="caricaFoto">Carica foto o PDF</span>
+        </button>
+        <!-- accept: solo immagini e PDF. Sul telefono si può anche scattare una foto. multiple: più file insieme. -->
+        <input id="campo-file" type="file" accept="image/*,application/pdf" multiple hidden>
+      </div>
+
+      <div class="pp-gruppo-campo">
+        <label class="pp-label" for="campo-note" data-html="note">Note <span class="facoltativo">(facoltative)</span></label>
+        <textarea id="campo-note" class="pp-campo" rows="3" placeholder="Es. A digiuno, portare le analisi vecchie…" data-segnaposto="esNote"></textarea>
+      </div>
+
+      <!-- Il messaggio di errore. role="alert" lo fa leggere subito ai lettori vocali. -->
+      <p id="errore-modulo" class="pp-messaggio-errore" role="alert" hidden></p>
+
+      <div class="pulsanti-modulo">
+        <button type="submit" id="salva-modulo" class="pp-bottone pp-bottone--pieno" data-testo="salva">Salva</button>
+        <button type="button" id="elimina-modulo" class="pp-bottone pp-bottone--pericolo pp-bottone--pieno" hidden data-testo="eliminaAppuntamento">Elimina appuntamento</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- I suggerimenti mentre scrivi (li riempie il JavaScript con quello che hai già usato). -->
+  <datalist id="elenco-titoli"></datalist>
+  <datalist id="elenco-luoghi"></datalist>
+  <datalist id="elenco-medici"></datalist>
+
+  <!-- ===== FINESTRA PER VEDERE UNA RICETTA (foto o PDF) ===== -->
+  <dialog id="finestra-file" class="pp-finestra finestra-file" aria-labelledby="nome-file">
+    <div class="testa-modulo">
+      <h2 id="nome-file" class="pp-h3 nome-file"></h2>
+      <button type="button" id="chiudi-file" class="pp-bottone-icona" aria-label="Chiudi" data-etichetta="chiudi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+      </button>
+    </div>
+    <div id="anteprima-file" class="anteprima-file"></div>
+    <div class="pp-finestra-pulsanti">
+      <a id="apri-file" class="pp-bottone pp-bottone--secondario" target="_blank" rel="noopener" data-testo="apri">Apri</a>
+      <a id="scarica-file" class="pp-bottone" data-testo="scarica">Scarica</a>
+    </div>
+  </dialog>
+
+  <!-- ===== FINESTRA DELLE DOMANDE (al posto di quelle grigie del browser) ===== -->
+  <dialog id="finestra-domanda" class="pp-finestra" aria-labelledby="testo-domanda">
+    <p id="testo-domanda" class="testo-domanda"></p>
+    <div id="pulsanti-domanda" class="pp-pila"></div>
+  </dialog>
+
+  <!--
+    ===== LA FESTA =====
+    Quando aggiungi un appuntamento o un promemoria, da qui in basso spunta la mascotte
+    che alza il calendario (mascotte-festa.png), salta e dice una frase. Dopo qualche secondo sparisce.
+    Stessi due strati della mascotte qui sopra: lo sfondo giallo e l'ombra restano fermi.
+    Toccandola sparisce subito.
+  -->
+  <div id="festa" class="festa" hidden>
+    <span id="scena-festa" class="scena" data-umore="festa">
+      <svg class="scena-sfondo" viewBox="0 0 260 240" aria-hidden="true" focusable="false">
+        <path class="scena-macchia" filter="url(#grana-cielo)" d="M20 122 C12 66 58 30 122 26 C188 22 246 58 244 126 C242 186 198 220 130 220 C64 220 28 182 20 122 Z"/>
+        <ellipse class="scena-ombra" cx="126" cy="226" rx="66" ry="7"/>
+      </svg>
+      <img class="scena-figura" src="mascotte-festa.png" alt="" width="266" height="238">
+    </span>
+    <p id="fumetto-festa" class="pp-fumetto fumetto-lato" role="status"></p>
+  </div>
+
+  <!-- Prima l'aiuto di Playful Pop (tema e avvisi), poi la logica dell'app. -->
+  <script src="playful-pop.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

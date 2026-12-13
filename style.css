@@ -1,0 +1,830 @@
+/*
+  ============================================================
+  STYLE.CSS — la grafica SOLO di questa app
+  ============================================================
+  Tutto il resto (colori, pulsanti, campi, card, menu, tema scuro)
+  arriva da playful-pop.css. Qui usiamo solo le sue variabili --pp-...
+*/
+
+/* ---------- 0. LO SFONDO DELL'INTESTAZIONE ---------- */
+/*
+  I colori del disegno, come variabili: così nel tema scuro basta cambiarli qui.
+  Nel tema chiaro sono quelli pastello di Playful Pop.
+*/
+:root {
+  --cielo-alto: #FFE9D8;                 /* il pesca in cima alla pagina */
+  --cielo-onda: #8FE0D6;                 /* l'onda turchese */
+  --cielo-sole: #FFD866;                 /* le macchie gialle */
+  --cielo-riga: #FFFFFF;                 /* la riga bianca sul bordo dell'onda */
+}
+/*
+  Nel tema scuro NON basta "scurire" i colori chiari (vengono fuori marroncini e smorti):
+  qui sono scelti apposta per la notte. Le forme grandi sono profonde e sature (blu-verde, oro caldo),
+  i dettagli piccoli (stelline, riga dell'onda) restano accesi e fanno da "luci".
+*/
+:root[data-tema="scuro"] {
+  --cielo-alto: #17142B;                   /* blu notte, non più marroncino */
+  --cielo-onda: #13615C;                   /* turchese profondo */
+  --cielo-sole: #B3832A;                   /* oro caldo, non senape */
+  --cielo-riga: rgba(143, 224, 214, 0.6);  /* la riga dell'onda: turchese chiaro, come una luce */
+}
+/*
+  La grana: nel chiaro sono puntini bianchi ben visibili; sul buio sembrerebbero polvere.
+  Nel tema scuro usiamo un'altra grana (grana-scura, in index.html), molto più leggera.
+  La proprietà CSS "filter" vince sull'attributo filter="..." scritto nell'SVG.
+*/
+:root[data-tema="scuro"] [filter="url(#grana-cielo)"] {
+  filter: url(#grana-scura);
+}
+.cielo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 340px;
+  z-index: -1;                /* dietro a tutto il resto */
+  pointer-events: none;       /* non "ruba" i tocchi */
+  overflow: hidden;
+  /* Il cielo pesca che sfuma verso il basso nello sfondo della pagina. */
+  background: linear-gradient(180deg, var(--cielo-alto) 0%, transparent 85%);
+  /* Tutto il disegno svanisce dolcemente in basso, senza un taglio netto. */
+  -webkit-mask-image: linear-gradient(180deg, black 60%, transparent 100%);
+  mask-image: linear-gradient(180deg, black 60%, transparent 100%);
+}
+/* Il disegno ha una misura fissa ed è "appeso" all'angolo in alto a destra:
+   così l'onda resta a destra del titolo, sul telefono come sul computer. */
+.cielo svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 290px;
+  width: auto;
+  aspect-ratio: 400 / 300;
+  max-width: none;
+}
+.cielo-onda  { fill: var(--cielo-onda); }
+.cielo-sole  { fill: var(--cielo-sole); }
+.cielo-stella { fill: var(--pp-sole); }
+.cielo-riga {
+  fill: none;
+  stroke: var(--cielo-riga);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/*
+  ---------- 0 bis. UN'IDENTITÀ PER OGNI PAGINA ----------
+  data-vista sull'<html> dice quale pagina è aperta. Da lì scegliamo:
+  - quale disegno mostrare (solo uno alla volta);
+  - il colore del cielo in alto;
+  - il colore della sottolineatura a mano del titolo (--pp-colore-segno).
+  Agenda = giallo e turchese · Da prenotare = corallo e rosa · Passati = lilla e viola.
+*/
+.cielo-scena {
+  display: none;
+}
+:root[data-vista="agenda"] .cielo-agenda,
+:root[data-vista="prenotare"] .cielo-prenotare,
+:root[data-vista="passati"] .cielo-passati {
+  display: inline;
+  animation: cielo-compare 0.4s ease;   /* cambiando pagina, il disegno nuovo appare piano piano */
+}
+@keyframes cielo-compare {
+  from { opacity: 0; }
+}
+
+/* I colori di "Da prenotare" (tema chiaro). */
+:root {
+  --pre-fondo: #FFD0DF;       /* la macchia rosa */
+  --pre-foglio: #FFC0A8;      /* il foglio della cartellina, corallo chiaro */
+  --pre-molletta: #FF8A6B;    /* la molletta, corallo pieno */
+  --pre-riga: #FFFFFF;        /* le righe e i cerchietti sul foglio */
+  --pre-segno: #F36DB8;       /* le crocette rosa */
+  --pas-fondo: #E4D9FD;       /* la macchia lilla */
+  --pas-dietro: #EFE8FF;      /* la scatola dietro, chiarissima */
+  --pas-scatola: #D3C3FB;     /* la scatola */
+  --pas-coperchio: #B49CF6;   /* il coperchio, più scuro */
+  --pas-maniglia: #FFFFFF;    /* la maniglia */
+  --pas-segno: #9B7CF4;       /* orologio, mezzi cerchi e puntini */
+}
+/*
+  ...e nel tema scuro: le stesse forme con colori pensati per il buio.
+  Da prenotare: fondo color lampone scuro, cartellina corallo pieno, molletta e crocette accese.
+  Passati: viola notte a strati (dietro più scuro, davanti più chiaro), dettagli lavanda luminosi.
+*/
+:root[data-tema="scuro"] {
+  --pre-fondo: #4B1A3D;
+  --pre-foglio: #A8473A;
+  --pre-molletta: #FF8A6B;
+  --pre-riga: rgba(255, 228, 218, 0.75);
+  --pre-segno: #F77EC2;
+  --pas-fondo: #2A2158;
+  --pas-dietro: #251D4C;
+  --pas-scatola: #3E3282;
+  --pas-coperchio: #6150B8;
+  --pas-maniglia: rgba(240, 234, 255, 0.75);
+  --pas-segno: #B9A3FA;
+}
+/* Il cielo in alto: pesca per l'agenda (lo dice --cielo-alto più su), rosa e lilla per le altre. */
+:root[data-vista="prenotare"] { --cielo-alto: #FFE4EA; }
+:root[data-vista="passati"]   { --cielo-alto: #EEE7FF; }
+:root[data-tema="scuro"][data-vista="prenotare"] { --cielo-alto: #26122A; }  /* prugna notte */
+:root[data-tema="scuro"][data-vista="passati"]   { --cielo-alto: #1A1634; }  /* indaco notte */
+
+/* La sottolineatura a mano del titolo, del colore della pagina. */
+#vista-prenotare .pp-sottolinea { --pp-colore-segno: var(--pp-corallo); }
+#vista-passati .pp-sottolinea   { --pp-colore-segno: var(--pp-viola); }
+
+/* I disegni di "Da prenotare". */
+.pre-fondo    { fill: var(--pre-fondo); }
+.pre-foglio   { fill: var(--pre-foglio); }
+.pre-molletta { fill: var(--pre-molletta); }
+.pre-riga {
+  fill: none;
+  stroke: var(--pre-riga);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.pre-scia {
+  fill: none;
+  stroke: var(--pre-molletta);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 11;   /* trattini lunghi quasi zero + punte tonde = una fila di puntini */
+}
+.pre-segno {
+  fill: none;
+  stroke: var(--pre-segno);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.pre-segno--piccolo {
+  stroke-width: 4;
+}
+.pre-anello {
+  fill: none;
+  stroke: var(--pp-sole);
+  stroke-width: 4;
+}
+
+/* I disegni di "Passati". */
+.pas-fondo      { fill: var(--pas-fondo); }
+.pas-dietro     { fill: var(--pas-dietro); }
+.pas-scatola    { fill: var(--pas-scatola); }
+.pas-coperchio  { fill: var(--pas-coperchio); }
+.pas-maniglia {
+  fill: none;
+  stroke: var(--pas-maniglia);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.pas-orologio {
+  fill: none;
+  stroke: var(--pas-segno);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pas-puntini {
+  fill: var(--pas-segno);
+}
+.pas-puntini {
+  opacity: 0.6;
+}
+
+/* ---------- 1. BARRA IN ALTO ---------- */
+.barra-alta {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-spazio-3);
+  max-width: 560px;
+  margin: 0 auto;
+  /* env(safe-area-inset-top) = lo spazio della "tacca" dell'iPhone */
+  padding: calc(var(--pp-spazio-3) + env(safe-area-inset-top)) var(--pp-spazio-4) 0;
+}
+.logo {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.nome-app {
+  font-weight: 800;
+}
+
+/* L'interruttore della lingua (come in Medicine): una "pastiglia" lilla con dentro IT e EN. */
+.cambia-lingua {
+  display: flex;
+  flex-shrink: 0;
+  padding: 3px;
+  background: var(--pp-primario-tenue);
+  border-radius: var(--pp-raggio-pillola, 999px);
+}
+.pulsante-lingua {
+  min-height: 30px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pp-colore-primario);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+/* La lingua attiva: sfondo bianco, come un interruttore "acceso". */
+.pulsante-lingua[aria-pressed="true"] {
+  background: var(--pp-superficie);
+  color: var(--pp-testo);
+  box-shadow: 0 1px 4px rgba(41, 35, 61, 0.15);
+}
+
+/* ---------- 2. TITOLI DELLE PAGINE ---------- */
+.titolo-vista {
+  margin: var(--pp-spazio-2) 0 var(--pp-spazio-5);
+}
+.introduzione {
+  margin-top: calc(-1 * var(--pp-spazio-2));
+}
+/* Il titoletto del mese nell'agenda (es. "Dicembre 2026"). */
+.titolo-mese {
+  margin: var(--pp-spazio-6) 0 var(--pp-spazio-3);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--pp-testo-tenue);
+}
+.titolo-mese::first-letter {
+  text-transform: uppercase;
+}
+
+/* ---------- 3. IL PROMEMORIA "RICORDATI DI PRENOTARE" (in fondo all'agenda) ---------- */
+.promemoria {
+  margin-top: var(--pp-spazio-8);
+}
+/* Ogni riga è un pulsante largo quanto la pagina. */
+.riga-promemoria {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--pp-veloce);
+}
+.riga-promemoria:active {
+  transform: scale(0.99);
+}
+.promemoria-testi {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.promemoria-titolo {
+  overflow-wrap: anywhere;
+}
+.promemoria-quando {
+  font-size: 14px;
+  color: var(--pp-testo-tenue);
+}
+.promemoria-quando::first-letter {
+  text-transform: uppercase;
+}
+/* Nelle righe in ritardo la scritta "In ritardo di ..." è in grassetto, così non conta solo il colore. */
+.pp-riga--ritardo .promemoria-quando {
+  color: var(--pp-testo);
+  font-weight: 700;
+}
+.freccina {
+  color: var(--pp-testo-tenue);
+}
+
+/* ---------- 4. L'ICONA DEL TIPO DI VISITA ---------- */
+/* Il cerchietto accanto al titolo nelle schede e nel promemoria: un po' più grande del normale. */
+.icona-tipo {
+  width: 36px;
+  height: 36px;
+}
+.icona-tipo svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- 5. LA SCHEDA DI UN APPUNTAMENTO ---------- */
+.appuntamento {
+  display: flex;
+  gap: var(--pp-spazio-4);
+  align-items: flex-start;
+}
+/* Il blocchetto con la data, a sinistra (come un foglietto del calendario). */
+.data-blocco {
+  flex-shrink: 0;
+  width: 62px;
+  padding: var(--pp-spazio-2) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: var(--pp-raggio-m);
+  background: var(--pp-primario-tenue);
+  color: var(--pp-colore-primario);
+  line-height: 1.1;
+}
+.db-piccolo {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: lowercase;
+}
+.db-numero {
+  font-size: 26px;
+  font-weight: 800;
+}
+/* Oggi: blocco pieno di viola. */
+.data-blocco--oggi {
+  background: var(--pp-colore-primario);
+  color: var(--pp-su-primario);
+}
+.data-blocco--passato {
+  background: var(--pp-superficie-tenue);
+  color: var(--pp-testo-tenue);
+}
+/* Da prenotare: giallo; in scadenza: giallo pieno; scaduto: corallo pieno (sempre con scritta Ink). */
+.data-blocco--prenotare {
+  background: var(--pp-superficie-tenue);
+  color: var(--pp-testo);
+}
+.data-blocco--presto {
+  background: var(--pp-sole);
+  color: var(--pp-ink);
+}
+.data-blocco--ritardo {
+  background: var(--pp-stato-ritardo);
+  color: var(--pp-ink);
+}
+.data-blocco--icona {
+  padding: var(--pp-spazio-4) 0;
+}
+.data-blocco .icona svg {
+  width: 26px;
+  height: 26px;
+}
+
+.app-corpo {
+  flex: 1;
+  min-width: 0;              /* i testi lunghi vanno a capo invece di allargare la scheda */
+}
+.app-testa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pp-spazio-2);
+  margin-bottom: var(--pp-spazio-2);
+}
+.app-testa .icona-tipo {
+  width: 32px;
+  height: 32px;
+}
+.app-titolo {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+/* Le righe con icona: ora, luogo, medico, ricetta... */
+.app-riga {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pp-spazio-2);
+  margin: 0 0 var(--pp-spazio-1);
+  color: var(--pp-testo-tenue);
+  overflow-wrap: anywhere;
+}
+.app-riga .icona {
+  margin-top: 2px;
+}
+.app-note {
+  margin: var(--pp-spazio-2) 0 0;
+  padding: var(--pp-spazio-2) var(--pp-spazio-3);
+  border-radius: var(--pp-raggio-s);
+  background: var(--pp-superficie-tenue);
+  font-size: 15px;
+  white-space: pre-wrap;     /* rispetta gli "a capo" scritti nelle note */
+}
+/* Le iconcine a linea usate nelle schede. */
+.icona {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.icona svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Il bollino "Oggi" / "Domani": giallo sole con scritta Ink. */
+.badge-presto {
+  background: var(--pp-sole);
+  color: var(--pp-ink);
+}
+.badge-ritardo {
+  background: var(--pp-stato-ritardo);
+  color: var(--pp-ink);
+}
+/* Il pulsantino "Copia" accanto al codice NRE. */
+.copia {
+  flex-shrink: 0;            /* "Copia" non va mai a capo a metà */
+  margin-top: -6px;
+  min-height: 32px;
+  padding: 0 var(--pp-spazio-3);
+  font-size: 13px;
+}
+
+/* I pulsanti in fondo alla scheda. */
+.app-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pp-spazio-2);
+  margin-top: var(--pp-spazio-3);
+}
+.app-azioni .pp-bottone {
+  min-height: 42px;
+  padding: 0 var(--pp-spazio-4);
+}
+.app-azioni .pp-bottone-icona {
+  margin-left: auto;
+}
+
+/* ---------- 6. GLI ALLEGATI (le ricette) ---------- */
+.allegati {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pp-spazio-2);
+  margin: var(--pp-spazio-2) 0;
+}
+.allegati:empty {
+  display: none;
+}
+.allegato {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pp-spazio-1);
+  max-width: 100%;
+  min-height: 38px;
+  padding: 0 var(--pp-spazio-1) 0 var(--pp-spazio-3);
+  border: 1.5px solid var(--pp-bordo);
+  border-radius: var(--pp-raggio-pillola);
+  background: var(--pp-superficie);
+  color: var(--pp-testo);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+}
+.allegato-apri {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pp-spazio-1);
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 var(--pp-spazio-2) 0 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.allegato-nome {
+  overflow: hidden;
+  text-overflow: ellipsis;   /* nomi lunghi: "ricetta-del-medi…" */
+  white-space: nowrap;
+  max-width: 190px;
+}
+.allegato-togli {
+  width: 32px;
+  height: 32px;
+}
+
+/* ---------- 7. LA FINESTRA DEL MODULO ---------- */
+.finestra-modulo {
+  width: min(94vw, 520px);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+/* Sul telefono la finestra sale dal basso, come un foglio. */
+@media (max-width: 600px) {
+  .finestra-modulo {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: var(--pp-raggio-xl) var(--pp-raggio-xl) 0 0;
+    padding-bottom: calc(var(--pp-spazio-6) + env(safe-area-inset-bottom));
+  }
+}
+.testa-modulo {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-spazio-3);
+  margin-bottom: var(--pp-spazio-4);
+}
+.testa-modulo h2 {
+  flex: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.scelta-stato {
+  margin-bottom: var(--pp-spazio-5);
+}
+
+/* Le piastrelle dei tipi di visita: 3 per riga sul telefono, 4 o 6 sugli schermi più larghi
+   (così i nomi lunghi come "Gastroscopia" non vanno a capo a metà). */
+.scelta-tipo {
+  border: none;
+  margin: 0 0 var(--pp-spazio-4);
+  padding: 0;
+  min-width: 0;
+}
+.griglia-tipi {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--pp-spazio-2);
+}
+@media (min-width: 420px) {
+  .griglia-tipi {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 560px) {
+  .griglia-tipi {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+.piastrella-tipo {
+  cursor: pointer;
+}
+.piastrella-tipo input {
+  position: absolute;        /* nascondiamo il pallino del browser... */
+  opacity: 0;
+}
+.piastrella-faccia {          /* ...e mostriamo la piastrella */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pp-spazio-1);
+  height: 100%;
+  padding: var(--pp-spazio-2) 2px;
+  border: 1.5px solid var(--pp-bordo);
+  border-radius: var(--pp-raggio-m);
+  background: var(--pp-superficie);
+  transition: border-color var(--pp-veloce), background var(--pp-veloce);
+}
+.piastrella-tipo:hover .piastrella-faccia {
+  border-color: var(--pp-accento);
+}
+.piastrella-nome {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+/* La piastrella scelta: bordo viola spesso e sfondo lilla tenue. */
+.piastrella-tipo input:checked + .piastrella-faccia {
+  border-color: var(--pp-colore-primario);
+  background: var(--pp-primario-tenue);
+  box-shadow: inset 0 0 0 1.5px var(--pp-colore-primario);
+}
+.piastrella-tipo input:focus-visible + .piastrella-faccia {
+  outline: 3px solid var(--pp-accento);
+  outline-offset: 2px;
+}
+.scelta-priorita {
+  margin-bottom: var(--pp-spazio-4);
+}
+.scelta-priorita legend {
+  width: 100%;
+}
+.scelta-priorita small {
+  font-weight: 500;
+  opacity: 0.8;
+}
+.due-colonne {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pp-spazio-3);
+  align-items: end;
+}
+.facoltativo {
+  font-weight: 400;
+  color: var(--pp-testo-tenue);
+  font-size: 14px;
+}
+.aiuto-entro {
+  margin: calc(-1 * var(--pp-spazio-2)) 0 var(--pp-spazio-4);
+}
+.pulsanti-modulo {
+  display: grid;
+  gap: var(--pp-spazio-3);
+  margin-top: var(--pp-spazio-5);
+}
+#errore-modulo {
+  margin-bottom: var(--pp-spazio-3);
+}
+
+/* ---------- 8. FINESTRA DELLA RICETTA E DELLE DOMANDE ---------- */
+.finestra-file {
+  width: min(94vw, 560px);
+}
+.nome-file {
+  overflow-wrap: anywhere;
+}
+.anteprima-file img {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  border-radius: var(--pp-raggio-m);
+  background: var(--pp-superficie-tenue);
+}
+.anteprima-pdf {
+  display: grid;
+  place-items: center;
+  gap: var(--pp-spazio-2);
+  padding: var(--pp-spazio-8);
+  border-radius: var(--pp-raggio-m);
+  background: var(--pp-superficie-tenue);
+  color: var(--pp-testo-tenue);
+  font-weight: 700;
+}
+.anteprima-pdf svg {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.testo-domanda {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: var(--pp-spazio-5);
+}
+
+/* ---------- 9. MENU, NUMERINO E STATO VUOTO ---------- */
+.pp-menu-basso button {
+  position: relative;        /* serve per posizionare il numerino */
+}
+.conta-tab {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 8px);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--pp-raggio-pillola);
+  background: var(--pp-stato-ritardo);
+  color: var(--pp-ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+}
+/* ---------- 10. LA MASCOTTE (con il fumetto accanto, come in Medicine) ---------- */
+.mascotte-box {
+  display: flex;
+  align-items: center;
+  gap: var(--pp-spazio-2);
+  margin-top: var(--pp-spazio-10);
+}
+/* Il pulsante della mascotte: senza bordo né sfondo, si vede solo il disegno. */
+.mascotte {
+  flex-shrink: 0;
+  width: 150px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mascotte:focus-visible {
+  border-radius: var(--pp-raggio-l);
+}
+
+/*
+  LA SCENA: due strati uno sopra l'altro, nello stesso riquadro.
+  1) lo sfondo SVG (macchia + ombra) riempie la scena e resta FERMO;
+  2) il personaggio (scena-figura) sta sopra, e solo lui salta.
+*/
+.scena {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 260 / 240;
+}
+.scena-sfondo,
+.scena-figura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scena-figura {
+  object-fit: contain;
+  transform-origin: 50% 94%;  /* salta "appoggiata" sui piedi, sopra l'ombra */
+}
+/* Il colore della macchia cambia con l'umore; l'ombra è sempre lilla. */
+.scena-macchia { fill: #FCD9EA; }                                 /* felice: rosa */
+.scena[data-umore="pensierosa"] .scena-macchia { fill: #E6DBFD; } /* pensierosa: lilla */
+.scena[data-umore="festa"] .scena-macchia { fill: #FFE6A6; }      /* festa: giallo */
+.scena-ombra { fill: #D3C1F4; }
+/* Nel tema scuro la macchia resta chiara (è un disegno): il personaggio si vede bene. */
+:root[data-tema="scuro"] .scena-ombra { fill: #6A58A8; }
+
+/*
+  IL SALTO (lo stesso di Medicine): si schiaccia, salta girandosi un po', atterra e fa un rimbalzino.
+  La classe "salta" la mette il JavaScript; si muove SOLO il personaggio.
+*/
+.salta .scena-figura {
+  animation: molla 0.8s ease-out;
+}
+@keyframes molla {
+  0%   { transform: translateY(0) rotate(0) scale(1, 1); }
+  12%  { transform: translateY(0) rotate(0) scale(1.08, 0.9); }
+  35%  { transform: translateY(-22px) rotate(-7deg) scale(0.95, 1.06); }
+  55%  { transform: translateY(0) rotate(4deg) scale(1.06, 0.93); }
+  70%  { transform: translateY(-8px) rotate(-2deg) scale(1, 1.02); }
+  85%  { transform: translateY(0) rotate(0) scale(1.02, 0.98); }
+  100% { transform: translateY(0) rotate(0) scale(1, 1); }
+}
+
+/* Il fumetto ACCANTO alla mascotte, con la codina a sinistra che punta verso di lei. */
+.fumetto-lato {
+  flex: 1;
+  min-width: 0;
+  margin: 0 0 24px 10px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.fumetto-lato::after {
+  left: -9px;
+  bottom: 18px;
+  width: 14px;
+  height: 14px;
+  border-right: none;
+  border-bottom: 2.5px solid var(--pp-bordo-fumetto);
+  border-left: 2.5px solid var(--pp-bordo-fumetto);
+  transform: rotate(45deg);
+}
+/* Quando cambia frase, il fumetto "spunta". */
+.fumetto-lato.nuova-frase {
+  animation: spunta 0.3s ease;
+}
+@keyframes spunta {
+  from { transform: scale(0.92); opacity: 0.4; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- 11. LA FESTA (quando aggiungi un appuntamento o un promemoria) ---------- */
+/* Un riquadro che sale dal basso, sopra il menu, e dopo qualche secondo sparisce. */
+.festa {
+  position: fixed;
+  left: 50%;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  width: min(calc(100% - 24px), 440px);
+  padding: var(--pp-spazio-2) var(--pp-spazio-4) 0 var(--pp-spazio-2);
+  border: 1px solid var(--pp-bordo);
+  border-radius: var(--pp-raggio-xl);
+  background: var(--pp-superficie);
+  box-shadow: var(--pp-ombra-sospesa);
+  transform: translateX(-50%);
+  cursor: pointer;
+  animation: festa-entra 0.35s ease-out;
+}
+.festa .scena {
+  flex-shrink: 0;
+  width: 112px;
+}
+.festa .fumetto-lato {
+  margin-bottom: 18px;
+}
+.festa.esce {
+  animation: festa-esce 0.3s ease-in forwards;
+}
+@keyframes festa-entra {
+  from { opacity: 0; transform: translate(-50%, 30px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes festa-esce {
+  to { opacity: 0; transform: translate(-50%, 30px); }
+}
+
+/* Chi ha chiesto "meno movimento" nelle impostazioni del telefono: niente salti né scivolate. */
+@media (prefers-reduced-motion: reduce) {
+  .salta .scena-figura,
+  .festa,
+  .festa.esce,
+  .fumetto-lato.nuova-frase {
+    animation: none;
+  }
+}
+  margin-top: var(--pp-spazio-8);
+}
